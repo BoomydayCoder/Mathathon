@@ -42,3 +42,5 @@ add ../rounds/R19_classnumber/referee_B.md "19회차: 심사 보고 B (독립 �
 add ../rounds/R20_infinitely_many_stable/proof.md "20회차(기록 종료 후): 원분체 ideal 격자 모형과 부분 결과 (증명 노트 전문; 미심사)"
 add ../rounds/R20_infinitely_many_stable/orchestrator_check/README.md "20회차: 저자의 독립 점검 기록"
 add ../rounds/R21_weaker_conditions/notes.md "21회차(기록 종료 후): 가정의 약화 탐색 (저자 노트; 미심사)"
+add ../rounds/critic_r20_r21/report.md "20·21회차 서술에 대한 비평 보고 (11월 27일; 19건, 모두 반영)"
+add ../rounds/critic_r20_r21/followup_request.md "중단된 재검토의 요청문 (11월 27일; 결과 없음)"

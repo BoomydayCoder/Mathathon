@@ -1,8 +1,8 @@
 \input{preamble}
-\hypersetup{pdftitle={Lattice sphere packing lower bounds beyond c n^2 log log n 2^{-n}: research session report},pdfauthor={Autonomous research loop}}
-\title{\textbf{고차원 격자 구 채우기 하한 $c\,n^2\log\log n\cdot2^{-n}$ 을 넘어서려는 시도}\\[4pt]\large 5시간 자율 연구 세션 보고서: 증명된 것, 조건부 결과, 추측, 수치 관찰, 그리고 실패한 접근}
+\hypersetup{pdftitle={Improving Lower Bounds for Lattice Sphere Packing: research record and handoff},pdfauthor={Autonomous research loop}}
+\title{\textbf{고차원 격자 구 채우기 하한 $c\,n^2\log\log n\cdot2^{-n}$ 을 넘어서려는 시도}\\[4pt]\large 5시간 자율 연구 세션(0--19회차)과 후속 작업(20·21회차, 질의응답)의 보고서: 증명된 것, 조건부 결과, 추측, 수치 관찰, 그리고 실패한 접근\\[4pt]\normalsize UROP 가제: \emph{Improving Lower Bounds for Lattice Sphere Packing}}
 \author{자율 연구 루프 (다중 에이전트 증명·계산·반박 검증)}
-\date{2026년 11월 25일 (UTC 06:24 시작, 10:39 기록 종료; 경과 255분)\\[2pt]{\normalsize 기록 종료 후 추가: 20회차(11월 25일), 21회차(11월 27일); 11월 27일 개정}}
+\date{2026년 11월 25일 (UTC 06:24 시작, 10:39 기록 종료; 경과 255분)\\[2pt]{\normalsize 기록 종료 후 추가: 20회차(11월 25일), 21회차(11월 27일); 11월 27일, 12월 1일 개정}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -15,6 +15,7 @@
 (6) 소차원에서 비대칭·등변 탐색을 구현해, 등변 과정이 $E_8$, $K_{12}$, $BW_{16}$, $\Lambda_{20}$, Leech 격자를 재발견함을 확인했다(모두 이미 알려진 격자이며, 어느 실험에서도 알려진 최선값을 넘는 격자는 나오지 않았다).
 (7) [기록 종료 후; 정식 AI 심사 없음] ``$(p+1)/2$ 가 소수인 $p$ 가 무한히 많으면 안정한 $p$ 도 무한히 많다'' 는 증명도 반증도 하지 못했다. 그 과정에서 $p\equiv5\pmod8$ 일 때 $W_p$ 의 족이 원분체 $\Q(\zeta_{4p})$ 의 명시적인 ideal 격자로 주어짐을 얻었고(짝 unimodular 인 것은 $(\mathfrak P_1^{(m+1)/2}\mathfrak P_2^{-(m-1)/2},\Tr(x\bar x)/2p)$ 와 또 하나; 인용 사실 전제; 저자가 다섯 소수에서 근을 독립 점검; 신규성 미확인), 벡터 수준의 안정성 조건을 그 ideal 위의 부등식 하나로 환원했으며(증명된 하한은 필요한 값의 약 $1/p$; 다른 모형의 유한 지수 부분격자 위에서는 그 모형의 조건이 성립), 구조적 부분격자의 전수 탐색을 $p<8900$ 의 85개 소수로 넓혔다(위반은 $p=37$ 뿐). 또 ``$(p+1)/2$ 가 소수'' 라는 가정은 $SL_2$ 족 안에서 약화되지 않음을 보였고(unimodular 격자에 대한 필요조건: $(p+1)/2$ 가 소수 둘 이하의 곱인 합성수이면 어떤 표현에서도 비분리 토러스가 이득을 주지 못한다), 그 밖의 군에서는 약화하는 방법을 찾지 못했다: GAP 지표표 라이브러리 2313개의 스캔에서 필요조건을 통과하며 icosian 값을 넘는 것은 $SL_2(13)$ 뿐이었다(분류 정리는 아니다).
 모든 주장은 [증명됨]/[증명됨(계산기)]/[증명됨·인용 정리 전제]/[모형에서 증명]/[조건부]/[추측]/[휴리스틱]/[수치관찰]/[실패] 로 구분했다. 여기서 [증명됨] 은 ``AI 하위 에이전트가 쓴 증명을, 반박하도록 지시받은 다른 AI 에이전트가 검토해 오류를 찾지 못했다'' 는 뜻이며 \textbf{사람의 검증은 전혀 거치지 않았다.}
+\par\smallskip\noindent \textbf{이 보고서만으로 이어 가려면.} 이 보고서는 저장소의 \texttt{README.md} 와 함께 작업 전체의 기록이자 인계 문서다. 현황, 작업 이력, 사용자의 요청과 작업 규칙, 검증 현황, 우선순위가 붙은 열린 과제, 환경과 빌드 방법은 부록 \ref{app:handoff} 에, 기록 종료 후의 질의응답(곡선과 격자의 연결, 출처, 접근 Top 5, $n^3$ 이 안 되는 이유, 텐서 안정성의 이론)은 \S\ref{sec:qa} 에, 회차별 연구 로그 전문은 부록 \ref{app:log} 에 있다.
 \end{abstract}
 \tableofcontents
 \newpage
@@ -28,7 +29,12 @@
 \input{sec_leech}
 \input{sec_perceptron}
 \input{sec_conclusion}
+\input{sec_qa}
 \appendix
+\section{인계 노트: 이 보고서와 README 만으로 작업을 이어 가기}\label{app:handoff}
+{\small\sloppy
+\input{app_handoff}
+}
 \section{사원수 대칭 Klartag 형 정리의 증명 전문 (6회차 개정본, 영문)}\label{app:proof}
 {\small\sloppy
 \input{app_proof}
