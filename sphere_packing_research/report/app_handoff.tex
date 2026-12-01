@@ -3,10 +3,10 @@
 \subsection{현황 한눈에 보기}
 \begin{itemize}
 \item \textbf{목표}: Klartag 의 격자 구 채우기 하한 $\delta_n\ge c\,n^2\,2^{-n}$ 과 그 후속 $c\,n^2\log\log n\cdot2^{-n}$ (AGZ, GGS)의 개선. \textbf{차수는 개선하지 못했다.}
-\item \textbf{가장 강한 결과}(인용 정리 전제, AI 검토만): Leech 텐서족에서 $V_n\ge(\tfrac{91}{12e}-o(1))n^2\approx2.79\,n^2$ ($24\mid n$; 정리 \ref{thm:D}); 극대 order 에 대한 틀 정리(정리 \ref{thm:E}, 정리 E$'$); Hurwitz/icosian 가군의 명시적 상수(정리 \ref{thm:quatAB}). 모두 차수는 $n^2$ 이다.
-\item \textbf{차수 개선의 유일한 후보}: $SL_2(p)$ Weil 격자 $W_p$ ($p\equiv1\pmod4$, $(p+1)/2$ 소수). $p=13$ 은 정확히 경계 안정, $p=37$ 은 불안정, $p=61$ 은 미결정. 무한히 많은 $p$ 에서 안정하고 균등한 정리가 있으면 희소한 차원열에서 $V_n\gtrsim n^{5/2}/\sqrt{\log n}$ (명제 \ref{conj:dichotomy}; Venkatesh 의 추측과 충돌).
-\item \textbf{기록 종료 후}: 20회차에서 ``안정한 $p$ 가 무한히 많다'' 의 증명을 시도했으나 미해결(원분체 ideal 격자 모형과 부분 결과; \S\ref{sec:r20}). 21회차에서 ``$(p+1)/2$ 가 소수'' 라는 가정은 $SL_2$ 족 안에서 약화할 수 없고 다른 족도 찾지 못했다(\S\ref{sec:r21}).
-\item \textbf{검증 수준}: 모든 [증명됨] 은 AI 에이전트 사이의 교차 검토이며 사람의 검증은 없다. 20·21회차는 그 교차 검토도 받지 않았다(아래 검증 현황).
+\item \textbf{가장 강한 결과}(인용 정리 전제, AI 검토만): Leech 텐서족에서 $V_n\ge(\tfrac{91}{12e}-o(1))n^2\approx2.79\,n^2$ ($24\mid n$; 정리 \ref{thm:D}); 비자유 작용의 틀 정리(정리 \ref{thm:E}: class number 1 의 order; 정리 E$'$: 극대 order); Hurwitz/icosian 가군의 명시적 상수(정리 \ref{thm:quatAB}). 모두 차수는 $n^2$ 이다.
+\item \textbf{조사 범위에서 차수 개선의 유일한 후보}: $SL_2(p)$ Weil 격자 $W_p$ ($p\equiv1\pmod4$, $(p+1)/2$ 소수). $p=13$ 은 정확히 경계 안정, $p=37$ 은 불안정, $p=61$ 은 미결정. 무한히 많은 $p$ 에서 안정하고 균등한 정리가 있으면 희소한 차원열에서 $V_n\gtrsim n^{5/2}/\sqrt{\log n}$ (명제 \ref{conj:dichotomy}; Venkatesh 의 추측과 충돌). $(p+1)/2$ 가 소수인 $p$ 는 드물지 않으므로(2000 미만에 34개; 무한성은 미해결이나 Hardy--Littlewood 형 추측이 예측) 실제 병목은 (BS) 의 증명이다. 관련 추측(근거 약함): $p\equiv5\pmod8$, $p\ge61$ 이면 $W_p$ 는 벡터 수준에서 경계 안정(추측 \ref{conj:p61}).
+\item \textbf{기록 종료 후}: 20회차에서 ``안정한 $p$ 가 무한히 많다'' 의 증명을 시도했으나 미해결(원분체 ideal 격자 모형과 부분 결과; \S\ref{sec:r20}). 21회차에서 ``$(p+1)/2$ 가 소수'' 라는 가정은 $SL_2$ 족 안에서 약화할 수 없고(unimodular 격자에 대한 필요조건; $(p+1)/2$ 가 서로 다른 두 소수의 제곱으로 동시에 나누어지는 경우는 제외; 정식 심사 없음) 다른 족도 찾지 못했다(\S\ref{sec:r21}).
+\item \textbf{검증 수준}: [증명됨] 은 기껏해야 AI 에이전트 사이의 교차 검토이며 사람의 검증은 없다. 그 AI 심사도 받지 않은 것: 20·21회차 전부, 그리고 기록 중의 1·14회차 문헌 점검, 6회차 개정본 \S7, 11회차 T2 의 유도, 13회차 스캔의 일부, 19회차 뒤의 덧붙임(아래 검증 현황; \S1 의 ``검증 수준과 용어'').
 \item \textbf{UROP 가제}: \emph{Improving Lower Bounds for Lattice Sphere Packing} (격자 구 채우기 하한의 개선) --- 11월 30일 대화에서 저자가 제안한 이름이며, 확정 여부는 기록되지 않았다. 다른 후보: ``Lattice Sphere Packing Lower Bounds'', ``Sphere Packing Lower Bounds in High Dimensions''.
 \end{itemize}
 
@@ -20,13 +20,14 @@
 11-25 06:24--10:39 & 시간 제한 연구 루프 0--19회차와 보고서 비평 두 차례. 5시간 제한(11:24) 안에서 255분 경과로 기록 종료 & \texttt{research\_log.md}, 보고서; \texttt{40878b1}\\
 11-25 14:16 & 요청에 따라 연구를 더 하지 않고 두 파일을 마무리(서식만) & \texttt{56947a0}\\
 11-25 17:05--17:37 & 결과의 의미를 묻는 질문 여섯 개에 답함 & 이번 개정에서 \S\ref{sec:qa} 로 수록\\
-11-25 17:39--19:55 & 20회차: 하위 에이전트 하나가 증명 시도(18:25--19:48), 저자가 모형을 독립 점검 & \texttt{89be7b0}, \texttt{2d5148e}, \texttt{234eaf2}\\
-11-27 03:50--04:52 & 21회차: 가정의 약화 탐색(저자의 유도와 GAP 계산) & \texttt{3a9bb3c}\\
+11-25 17:38 요청; 18:25--19:55 & 20회차: 하위 에이전트 하나가 증명 시도(18:25--19:48), 저자가 모형을 독립 점검(--19:55) & \texttt{89be7b0}, \texttt{2d5148e}, \texttt{234eaf2}\\
+11-27 03:50 요청; 04:25--04:52 & 21회차: 가정의 약화 탐색(저자의 유도와 GAP 계산) & \texttt{3a9bb3c}\\
 11-27 16:15--16:32 & 20·21회차를 로그·보고서·README 에 반영 & \texttt{d20792a}\\
 11-27 16:33--17:18 & 비평 에이전트가 서술을 원자료와 대조해 19건 지적; 모두 수정하고, 휴리스틱 주장을 보조정리 두 개의 증명으로 대체, 스캔 재실행 & \texttt{c18eae6}; \texttt{rounds/critic\_r20\_r21/report.md}\\
 11-27 17:20 경 & 수정 확인과 새 보조정리의 심사를 다시 맡겼으나 사용량 한도로 중단, 결과 없음(통지는 11-30) & \texttt{rounds/critic\_r20\_r21/ followup\_request.md}\\
 11-30 18:51--18:54 & UROP 이름 논의 & 위의 가제\\
-12-01 02:09--02:12 & 산출 파일의 역할 설명; 이 개정 요청(보고서와 README 만으로 이어 갈 수 있게) & 이 판(\S\ref{sec:qa}, 이 부록, README 재작성, 비평 보고 수록)\\
+12-01 02:09--02:12 & 산출 파일의 역할 설명; 이 개정 요청(보고서와 README 만으로 이어 갈 수 있게) & ---\\
+12-01 & 이 개정: \S\ref{sec:qa}, 이 부록, README 재작성, 비평 보고 수록(\texttt{21a4ded}); 독립 검토 에이전트가 새 서술을 원자료와 대조해 23건 지적 $\to$ 모두 반영 & \texttt{21a4ded} 이후; \texttt{rounds/critic\_r20\_r21/ handoff\_review.md}\\
 \bottomrule
 \end{longtable}}
 
@@ -48,7 +49,7 @@
 \begin{itemize}
 \item 사용자와는 한국어로 대화한다. 보고서와 로그도 한국어(하위 에이전트의 증명 노트는 영문 그대로 수록).
 \item 모든 주장에 지위를 붙인다: [증명됨], [증명됨(계산기)], [증명됨·인용 정리 전제], [모형에서 증명], [조건부], [추측], [휴리스틱], [수치관찰], [실패]. ``사람의 검증 없음'' 을 숨기지 않고, 근거보다 넓게 쓰지 않는다(20·21회차의 비평에서 실제로 이런 과장이 발견되었다).
-\item 새 증명은 반박하도록 지시한 독립 AI 심사 에이전트에게 보이고, 그 보고를 \texttt{rounds/*/referee*.md} 에 원문 그대로 저장한다. 심사를 못 받은 것은 그렇다고 적는다.
+\item 새 증명은 반박하도록 지시한 독립 AI 심사 에이전트에게 보이고, 그 보고를 그 회차 폴더에 원문 그대로 저장한다(지금까지의 위치: \texttt{referee*.md} 파일 또는 \texttt{referee/} 하위 폴더, 6회차는 \texttt{referee1/}, \texttt{referee2/}, 18회차는 \texttt{report.md}; 색인은 부록 \ref{app:files}). 심사를 못 받은 것은 그렇다고 적는다.
 \item 막힌 곳과 실패의 이유를 정확히 기록한다. 실패한 접근은 새 근거가 있을 때만 다시 본다.
 \item 시간 기록: 시간 제한 루프의 기록 종료 시각(11-25 10:39:49 UTC, 255분)은 고정된 기록이다. \texttt{report/finalize.sh} 는 시각을 새로 찍지 않는다.
 \item git: 저장소 \url{https://github.com/BoomydayCoder/Mathathon}, 브랜치 \texttt{claude/laughing-allen-mobk2e}. 변경할 때마다 커밋하고 푸시한다. 사용자가 요청하지 않으면 pull request 를 만들지 않는다.
@@ -63,7 +64,13 @@
 \midrule
 \endhead
 이득 지표, 자유 작용의 한계 $O(\log\log|G|)$ & 3 & 반박 에이전트 3 & Zassenhaus 구조정리(인용; 원문 미열람)\\
-비자유 작용의 기준, no-go, unimodular 강직성 & 3, 5 & AI 심사 & ---\\
+텐서 안정성 기준과 낮은 랭크 항의 평균값 공식(일반형; 요약표 A3) & 3 & 증명은 스케치 + 수치 검산(정확한 형태는 14·15회차에서 증명) & ---\\
+no-go, unimodular 강직성, $(p+1)/2$ 합성수이면 불안정 & 3, 5 & AI 심사 & ---\\
+문헌 조사·점검 & 1, 14 & 심사 없음 & 새로움은 ``찾지 못함'' 수준\\
+6회차 개정본 \S7 의 행렬 블록 확장 & 6 & 심사 없음([조건부]) & 심사\\
+11회차 T2 의 유도(명제 \ref{prop:sl2pnec}(4), 텐서족의 사영 분산 명제) & 11 & 심사 없음 & 심사\\
+13회차 추가 스캔($p=397,421,613,661,733,757$; $p=541$ 의 랭크 40) & 13 & 저자의 계산만($421,541,661,757$ 의 랭크 24 는 20회차 모형으로 다시 계산) & 독립 재현\\
+(BS) 둘째 조건의 자동 성립(19회차 뒤의 덧붙임) & 19 & 최종 비평 에이전트의 확인만 & 정식 심사\\
 Hurwitz/icosian 의 명시적 상수 & 6, 17 & 심사 2 + 개정; 인용한 Gargava 정리 16 을 원문으로 점검하고 $s\ge2$ 의 한 단계를 보수 & Weil 의 환원 이론(1958); 사람의 검증\\
 틀 정리 E, Leech 족 $2.79\,n^2$ & 14, 15, 18 & 심사 2 (14회차) + 2 (15회차) + 결합 점검 1 & Weil 환원 이론, Klartag 의 논문 자체, 사람의 검증; 효과적 오차항\\
 정리 E$'$ (class number 가정 제거) & 19 & 심사 2 (각 10분) & 14회차의 해석적 부분은 재검증 안 됨; hereditary 성질은 기억에 의한 인용\\
@@ -74,16 +81,17 @@ Mordell--Weil 재정식화 & 11 & 검증 1 & Gross, Dummigan 원문\\
 몫곡선 사전 & 16 & 심사 1 & 문헌 점검 없음\\
 퍼셉트론 모형의 법칙 & 4 & 심사 2 (일부 휴리스틱으로 강등) & ---\\
 소차원 실험 & 2, 8, 9 & 독립 검증 & ---\\
-원분체 ideal 격자 모형, (A) 의 환원과 부분 증명, 전수 탐색 & 20 & 심사 없음. 저자가 근을 재현(5개 소수)하고 정리 \ref{thm:Apartial} 의 대수와 명제 \ref{prop:hermite}(ii) 의 상수를 다시 계산; 서술 대조 비평 1 & 정리 \ref{thm:ideal} 의 증명, 신규성(Nebe 1998), $t$-원 탐색의 독립 재현\\
-구조 보조정리, $SL_2(q)$ 분석, 합성수 명제, 지표표 스캔 & 21 & 심사 없음(재검토는 사용량 한도로 중단). 서술 대조 비평 1 (스캔의 개수와 위수 4 탈락은 비평자가 재계산) & 보조정리 \ref{lem:sylow}(3)(4), 따름정리 \ref{cor:tracezero}, 명제 \ref{prop:composite} 의 독립 심사\\
+원분체 ideal 격자 모형, (A) 의 환원과 부분 증명, 전수 탐색 & 20 & 심사 없음. 저자가 근을 재현(5개 소수)하고 정리 \ref{thm:Apartial} 의 대수와 명제 \ref{prop:hermite}(ii) 의 상수를 다시 계산; 서술 대조 비평 1 & 정리 \ref{thm:ideal} 의 증명, 명제 \ref{prop:poly} (점검하지 않음), 신규성(Nebe 1998), $t$-원 탐색의 독립 재현\\
+구조 보조정리, $SL_2(q)$ 분석, 합성수 명제, 지표표 스캔 & 21 & 심사 없음(재검토는 사용량 한도로 중단). 서술 대조 비평 1 (스캔의 개수와 위수 4 탈락은 비평자가 재계산) & 보조정리 \ref{lem:sylow}(3)(4), 따름정리 \ref{cor:tracezero}, 명제 \ref{prop:composite} 의 독립 심사; 명제 \ref{prop:sl2q} (지표 유형 대부분은 한 줄 주장)와 보조정리 \ref{lem:sylow}(1)(2) (서술 비평자가 손으로만 확인)\\
 \bottomrule
 \end{longtable}}
 
 \subsection{열린 문제와 다음 할 일 (우선순위)}
 \begin{enumerate}
-\item \textbf{검증 부채부터.} (a) 21회차의 새 보조정리와 명제의 독립 심사 --- 중단된 요청을 그대로 다시 실행한다(\texttt{rounds/critic\_r20\_r21/followup\_request.md}). (b) 20회차 정리 \ref{thm:ideal} 의 증명 점검과 Nebe (1998) 대조. (c) 정리 \ref{thm:D}, \ref{thm:E}, E$'$ 의 사람에 의한 검증(전문가 검토), Gargava 정리 16 의 바탕인 Weil 환원 이론의 확인.
-\item \textbf{$p=61$ 의 결정} (유한한 계산; 성공하면 조건부로 $11.6\,n^2$). \texttt{rounds/R20\_infinitely\_many\_stable/ideal\_model.py} 의 정확한 정수 Gram 행렬로 랭크 120 의 $W_{61}$ 전체를 $t$-원 위에서 BKZ/가지치기 열거로 탐색; Hilbert 모듈러 theta 급수; 비주 직선(열거 반지름을 $\sqrt p/2$ 배).
+\item \textbf{검증 부채부터.} (a) 21회차의 새 보조정리와 명제의 독립 심사 --- 중단된 요청문(\texttt{rounds/critic\_r20\_r21/followup\_request.md})을 그 머리말의 안내대로 새 에이전트에 맞게 고쳐 다시 실행한다. (b) 20회차 정리 \ref{thm:ideal} 의 증명 점검과 Nebe (1998) 대조. (c) 정리 \ref{thm:D}, \ref{thm:E}, E$'$ 의 사람에 의한 검증(전문가 검토), Gargava 정리 16 의 바탕인 Weil 환원 이론의 확인. (d) $\mathcal O(W_p)$ 의 극대성 확인(10회차 빌더의 보고에만 의존; $p\ge37$ 에 정리 E$'$ 를 쓰려면 필요).
+\item \textbf{$p=61$ 의 결정} (유한한 계산; 성공하면 정리 E$'$ 와 $\mathcal O(W_{61})$ 의 극대성 아래에서 $11.6\,n^2$). 먼저 12회차의 부동소수 $\Gamma$ 탐색을 독립적으로 재현한다(정수 연산 부분은 이미 재현됨). \texttt{rounds/R20\_infinitely\_many\_stable/ideal\_model.py} 의 정확한 정수 Gram 행렬로 랭크 120 의 $W_{61}$ 전체를 $t$-원 위에서 BKZ/가지치기 열거로 탐색; Hilbert 모듈러 theta 급수; 비주 직선(열거 반지름을 $\sqrt p/2$ 배).
 \item \textbf{벡터 조건을 무한히 많은 $p$ 에서 증명}: $q=(p+1)/2$ 가 소수일 때의 두 번째 ideal 구조($\Q(\zeta_{4q},\sqrt p)$; 미검증 스케치)와 첫 구조를 함께 쓴다. 부분 문제: Craig 격자 $A_{p-1}^{((3p+1)/8)}$ 의 최소노름이 $p-1$ 인가, ideal 류 $[\mathfrak P^{(p-1)/4}]$ 가 자명한가. 비주 직선과 고차원 부분공간은 별도 문제다(명제 \ref{prop:hermite}).
+\item \textbf{몫곡선 격자의 산술}: $L_{24}(p)$ 가 Leech 인지 Niemeier 인지의 법칙(근 없음: $p=13,277,421,541,733,757,\dots$; 근 144개: $37,157,661,\dots$; 근 720개: $61,397,613,\dots$), 그리고 $p\ge61$ 에서 $N(q')\ge9$ 의 증명(\S\ref{sec:p61}, 수치관찰 \ref{obs:r20scan}).
 \item \textbf{균등 정리}: $k\approx r\log p$ 에서의 정리 \ref{thm:E}, 대각합 없는 잡음으로 호흡 모드 손실 제거. 차수 개선에 필수.
 \item \textbf{상수 개선}(Top 5 의 3번): 6회차 개정본 \S7 의 행렬 블록 확장의 심사, $SL_2(3)\times C_m$, $SL_2(5)\times C_m$, $m$ 에 대한 균등성 --- $c\,n^2\log\log n$ 의 명시적 상수.
 \item \textbf{일반 격자에서 $n^2\log n$}(Top 5 의 2번): 구멍 확률의 Poisson 형 꼬리, 격자의 LP 추측.
@@ -96,9 +104,9 @@ Mordell--Weil 재정식화 & 11 & 검증 1 & Gross, Dummigan 원문\\
 \subsection{저장소·환경·빌드}
 \begin{itemize}
 \item 저장소와 위치: \url{https://github.com/BoomydayCoder/Mathathon}, 브랜치 \texttt{claude/laughing-allen-mobk2e}, 폴더 \texttt{sphere\_packing\_research/}. 이 부록을 쓰기 직전의 커밋은 \texttt{c18eae6}.
-\item 이 판을 만든 환경(Debian/Ubuntu 계열 컨테이너): TeX Live 2023 (\texttt{texlive-xetex}, \texttt{texlive-lang-korean}, \texttt{texlive-latex-extra}, \texttt{texlive-science}), \texttt{fonts-nanum} (본문 글꼴 NanumMyeongjo, NanumGothic, NanumGothicCoding; 노트 글꼴 DejaVu Sans Mono), pandoc 3.1.3, GAP 4.12.1 (\texttt{gap-core}, \texttt{gap-libs}, \texttt{gap-character-tables}, \texttt{gap-table-of-marks}; 21회차에 \texttt{apt-get} 으로 설치했고, \texttt{gap-small-groups} 는 저장소에 없었으나 필요 없다), Python 3.13 (numpy 2.5, scipy 1.18, sympy 1.14, matplotlib 3.11), gcc, poppler-utils. 새 컨테이너에서 이 목록 그대로 설치해 보지는 않았다.
+\item 이 판을 만든 환경(Debian/Ubuntu 계열 컨테이너): TeX Live 2023 (\texttt{texlive-xetex}, \texttt{texlive-lang-korean}, \texttt{texlive-latex-extra}, \texttt{texlive-science}), \texttt{fonts-nanum} (본문 글꼴 NanumMyeongjo, NanumGothic, NanumGothicCoding), \texttt{fonts-dejavu-core}, \texttt{fonts-dejavu-mono} (노트 글꼴 DejaVu Sans Mono), pandoc 3.1.3, GAP 4.12.1 (\texttt{gap-core}, \texttt{gap-libs}, \texttt{gap-character-tables}, \texttt{gap-table-of-marks}; 21회차에 \texttt{apt-get} 으로 설치했고, \texttt{gap-small-groups} 는 저장소에 없었으나 필요 없다), Python 3.13 (numpy 2.5, scipy 1.18, sympy 1.14, matplotlib 3.11), gcc, poppler-utils. 새 컨테이너에서 이 목록 그대로 설치해 보지는 않았다.
 \item 빌드: \texttt{cd report \&\& ./finalize.sh} (로그 끝부분 재조립 $\to$ PDF 빌드 $\to$ \texttt{sphere\_packing\_report.pdf} 로 복사). PDF 만 다시 만들려면 \texttt{./build.sh} (출력 \texttt{report/main.pdf}).
-\item 주요 재현 명령은 부록 \ref{app:files} 와 README 에 있다. 계산 스크립트는 모두 저장소에 있고 결과 로그도 함께 커밋되어 있다.
+\item 주요 재현 명령은 부록 \ref{app:files} 와 README 에 있다. 계산 스크립트는 모두 저장소에 있고 결과 로그도 함께 커밋되어 있다. 스크립트 약 20개가 절대 경로 \texttt{/home/user/Mathathon} 을 쓰므로 저장소를 그 위치에 두거나(클라우드 세션의 기본 위치) 경로를 고쳐야 한다.
 \item 논문: \texttt{papers/} 는 저장소에 없으므로 새 환경에서는 다시 받아야 한다. 주요 arXiv 번호: Klartag 2504.05042, Abuya--Gargava--Zhao 2606.05105, Gargava--Gr\"obner--Simkin 2610.12619, Rezvyakova 2608.22590, Gargava 2107.04844, Gargava--Viazovska 2411.14973, Vance 1105.3779, Montanari--Zhong--Zhou 2110.15824, Klartag (Poisson) 2605.10479. 사용자가 올린 OpenAI ``Ten Advances'' PDF 는 저장소에 없다(필요하면 사용자에게 다시 받아야 한다).
 \end{itemize}
 
@@ -114,6 +122,7 @@ Mordell--Weil 재정식화 & 11 & 검증 1 & Gross, Dummigan 원문\\
 \item 2회차의 열거기 \texttt{fp\_enum.c} (8회차와 10회차 빌더 A 에도 복사)는 좌표 버퍼가 64 개라 랭크 64 이하에서만 써야 한다. 더 큰 랭크에는 20회차 폴더의 \texttt{fp\_enum\_big.c} 나 12회차 폴더의 \texttt{lat.c} 를 쓴다.
 \item 벡터 탐색(10--13·20회차)의 완전성은 배정밀도 열거(여유 $10^{-9}$)에 기대고, 정수로 확정되는 것은 찾은 벡터의 불변량뿐이다.
 \item 지표표 스캔은 기약 충실 지표 중 이득 1 이상인 것만 보며, 류가 1200개를 넘는 표 7개를 건너뛰었다. 필요조건은 unimodular 격자에 대한 것이다.
+\item 13회차의 \texttt{scan.py} 는 작업 디렉터리의 \texttt{scan\_results.json} (커밋된 파일)을 덮어쓴다 --- 실행 뒤 \texttt{git checkout} 으로 되돌리거나 복사본에서 실행한다.
 \item \texttt{orchestrator\_check/chk.py} 는 인자가 없으면 $p=13,37$ 만 계산한다(예: \texttt{python3 orchestrator\_check/chk.py 13 37 61 277 661}).
 \item 빌드 경고(한글 이탤릭 글꼴 대체, 작은 overfull 상자)는 외관상의 것이다.
 \item \texttt{report/main.pdf} 는 빌드 산출물이고, 결과물은 \texttt{sphere\_packing\_report.pdf} 다.

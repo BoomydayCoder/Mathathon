@@ -2,4 +2,4 @@ research_log.md assembled: 564 lines
 0
 813:LaTeX Font Warning: Font shape `TU/NanumMyeongjo(0)/m/it' undefined
 996:LaTeX Font Warning: Font shape `TU/NanumGothicCoding(0)/m/it' undefined
-Pages:           156
+Pages:           160

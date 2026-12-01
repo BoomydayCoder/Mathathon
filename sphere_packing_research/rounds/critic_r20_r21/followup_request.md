@@ -5,8 +5,18 @@ The agent stopped on an API usage limit before returning anything; the stop was 
 2026-11-30. **No result was received, so the two new lemmas of round 21 (prime-power regularity, fibrewise regularity),
 their corollary and the composite-(p+1)/2 proposition have had no independent check of their proofs.**
 
-A later session can re-run exactly this request with a fresh independent agent (the commit hashes below still identify
-the states that were meant). Since then the files have changed only by additions (report §10, appendix A, README).
+**How to re-run it in a later session.** Give the request below to a fresh independent agent, with these adjustments:
+
+1. The request was addressed to the agent that wrote the first critic report. A new agent must first read that report:
+   `rounds/critic_r20_r21/report.md` (findings 1-19).
+2. Replace the absolute path `/home/user/Mathathon/sphere_packing_research` by the actual checkout path if it differs
+   (in Claude Code cloud sessions the repository is normally cloned at `/home/user/Mathathon`).
+3. Numbering: `report.md` uses the numbering of commit d20792a. Commit c18eae6 inserted a corollary, so d20792a's
+   Prop. 7.20 ($SL_2(q)$ analysis) is now Prop. 7.21, Prop. 7.21 (composite $(p+1)/2$) is now Prop. 7.22, and
+   Obs. 7.22 (GAP scan) is now Obs. 7.23; Lemma 7.19 is unchanged and the new Corollary is 7.20. The LaTeX labels
+   (`lem:sylow`, `cor:tracezero`, `prop:sl2q`, `prop:composite`, `obs:gapscan`) locate them in `report/sec_post.tex`.
+4. Part A compares d20792a with c18eae6, as the request says. Later commits (21a4ded and after) rewrote README.md and
+   added report section 10 and appendix A; they did not change the round-21 mathematics.
 
 The request as sent (verbatim):
 
