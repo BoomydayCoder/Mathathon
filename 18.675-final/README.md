@@ -25,9 +25,16 @@
 | 12 | 마팅게일 수렴 | 11/18 | 상향횡단 보조정리, Doob 수렴 정리 |
 | 13 | $L^2$ 마팅게일 | 11/18, 11/23 | 직교 증분, $L^2$ 수렴, 랜덤 급수 재증명 |
 
+## 시험 정보 (필기 노트 기준)
+
+- 담당: Oren Yakir. 성적: HW 30%, Exam 1 (10/21) 35%, **Exam 2 (12/2)** 35%.
+- Exam 2 형식: 중간고사와 같음. **3문제**, 각 문제는 쉬운 것에서 어려운 것으로 이어지는 꼬리문제.
+- 범위 (11/23 공지): 마팅게일, 수렴 정리, 랜덤 급수, 조건부 기댓값 … "지금까지 전부?"
+- 11/30 복습 세션 문제: Galton–Watson $W_n=Z_n/m^n$, 확률수렴 ⇒ 부분수열 a.s. 수렴, 갱신 과정의 CLT.
+
 ## 우선순위
 
-기말 범위가 아직 공지되지 않았다면, 누적 범위에 중간고사 이후(6–13단원)의 비중이 클 가능성이 높다고 보고 준비한다. 범위가 공지되면 이 파일을 수정할 것.
+마팅게일(11/9–11/25)과 조건부 기댓값의 비중이 가장 크다. 11/25 내용(UI, Doob 상향 수렴, Lévy 하향 수렴, 0-1 법칙, SLLN)은 `study-guide.md` §15에 있다.
 
 **반드시 손으로 재현할 수 있어야 하는 증명:**
 
@@ -69,5 +76,6 @@
 - **11/16** Stopped martingales. Statement and proof of the optional stopping theorem.
 - **11/18** Martingale convergence theorem via upcrossing lemma. Introduction to L^2 martingales. Orthogonality of martingale increments. Bonus question 4 on Wald's identity for bounded stopping times.
 - **11/23** Convergence theorem of L^2 martingales. Application to random series with independent, centered terms and summable variances.
-
-11/23 이후 강의가 있으면 여기에 추가할 것.
+- **11/25** (노트) Uniform integrability. Doob's upward convergence theorem. UI ⟺ L^1 convergence (with convergence in probability). Kolmogorov's 0-1 law via martingales. Lévy's downward theorem and SLLN via backward martingales.
+- **11/30** (노트) Review session: Galton–Watson martingale in L^2, convergence in probability and a.s. subsequences, CLT for renewal counts.
+- **12/2** Exam 2.

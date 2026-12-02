@@ -490,3 +490,54 @@ $X$가 마팅게일이고 $T$가 정지 시간일 때, 다음 중 하나가 성�
 - [ ] Taking out what is known은 $Z$가 $\mathcal G$-가측일 때만 쓸 수 있다.
 - [ ] 독립이면 무상관이지만 역은 거짓이다 (예: $X\sim N(0,1)$, $Y=X^2$).
 - [ ] 서브마팅게일에 볼록함수를 합성할 때는 **비감소** 조건도 필요하다.
+
+---
+
+## 15. 노트에만 있는 내용 (11/23–11/30)
+
+### 15.1 랜덤 급수 정리의 역 (11/23)
+$X_k$가 독립이고 $EX_k=0$, $\sigma_k^2=\mathrm{Var}\,X_k$일 때:
+- **(a)** $\sum\sigma_k^2<\infty$이면 $\sum X_k$는 a.s. 수렴한다 ($L^2$ 마팅게일).
+- **(b)** 모든 $k$에서 $|X_k|\le K$이고 $\sum X_k$가 a.s. 수렴하면 $\sum\sigma_k^2<\infty$이다.
+
+**(b)의 증명:**
+1. $M_n=\sum_{k\le n}X_k$, $A_n=\sum_{k\le n}\sigma_k^2$로 두면 $N_n=M_n^2-A_n$은 마팅게일이다.
+2. $T=\inf\lbrace n:|M_n|>c\rbrace$로 둔다. 급수가 a.s. 수렴하므로 $\sup_n|M_n|<\infty$ a.s.이고, $c$를 크게 잡으면 $P(T=\infty)>0$이다.
+3. 유계 정지 시간 $n\wedge T$에 OST를 쓰면 $0=EN_{n\wedge T}$, 즉 $EA_{n\wedge T}=EM_{n\wedge T}^2\le(c+K)^2$. 넘어갈 때 한 걸음이 $K$ 이하이므로 $|M_{n\wedge T}|\le c+K$이다.
+4. $\lbrace T=\infty\rbrace$ 위에서는 $A_{n\wedge T}=A_n$이므로 $A_n\,P(T=\infty)\le(c+K)^2$. 따라서 $A_\infty<\infty$.
+
+**보조정리 (대칭화).** $X_k$가 독립이고 $|X_k|\le K$이며 $\sum X_k$가 a.s. 수렴하면, $\sum EX_k$와 $\sum\sigma_k^2$도 수렴한다.
+- 독립 복사본 $\tilde X_k$를 잡고 $Z_k=X_k-\tilde X_k$로 두면, $Z_k$는 대칭이고 평균 0, $|Z_k|\le2K$, $\mathrm{Var}\,Z_k=2\sigma_k^2$이며 $\sum Z_k$가 수렴한다.
+- (b)에 의해 $\sum\sigma_k^2<\infty$. 그러면 (a)에 의해 $\sum(X_k-EX_k)$가 수렴하므로 $\sum EX_k$도 수렴한다.
+
+**따름정리.** $\varepsilon_k$가 iid 부호일 때 $\sum\varepsilon_k/k^\alpha$가 수렴하는 것은 $\alpha>\frac12$와 동치다.
+
+### 15.2 균등적분가능성 (UI, 11/25)
+- $X\in L^1$이면 모든 $\varepsilon$에 대해 $\delta$가 있어서 $P(A)\le\delta$이면 $E[|X|1_A]\le\varepsilon$이다. 또 $E[|X|1_{\lbrace|X|\ge K\rbrace}]\le\varepsilon$인 $K$가 있다.
+- **정의.** $\mathcal C\subset L^1$이 UI라는 것은 모든 $\varepsilon>0$에 대해 $\sup_{X\in\mathcal C}E[|X|1_{\lbrace|X|\ge K\rbrace}]\le\varepsilon$인 $K$가 있다는 뜻이다.
+- 성질:
+  - UI이면 $\sup E|X|<\infty$. 역은 거짓이다 ($n1_{[0,1/n]}$).
+  - 충분조건: 어떤 $p>1$에 대해 $\sup E|X|^p<\infty$, 또는 $|X|\le Y\in L^1$.
+- **보조정리.** $X\in L^1$이면 $\lbrace E[X\mid\mathcal G]:\mathcal G\subset\mathcal F\rbrace$는 UI이다.
+  - **증명:** $Y=E[X\mid\mathcal G]$로 두면 $P(|Y|\ge K)\le E|X|/K\le\delta$. 그리고 $\lbrace|Y|\ge K\rbrace\in\mathcal G$이므로 $E[|Y|1_{\lbrace|Y|\ge K\rbrace}]\le E[E[|X|\mid\mathcal G]1_{\lbrace|Y|\ge K\rbrace}]=E[|X|1_{\lbrace|Y|\ge K\rbrace}]\le\varepsilon$.
+- **정리.** $X_n\to X$ ($L^1$) $\iff$ $X_n\to X$ (확률수렴)이고 $\lbrace X_n\rbrace$이 UI.
+
+### 15.3 Doob 상향 수렴, Kolmogorov 0-1, Lévy 하향 수렴, SLLN (11/25)
+- **Doob 상향 수렴.** $X\in L^1$이면 $M_n=E[X\mid\mathcal F_n]\to E[X\mid\mathcal F_\infty]$가 a.s.와 $L^1$에서 성립한다.
+  - $L^1$ 유계 ⇒ a.s. 수렴, UI ⇒ $L^1$ 수렴. 극한은 π-system $\bigcup_n\mathcal F_n$ 위에서 정의를 확인해 식별한다.
+- **Kolmogorov 0-1 법칙.** $X_n$이 독립이고 $\mathcal T=\bigcap_n\sigma(X_n,X_{n+1},\dots)$일 때, $A\in\mathcal T$이면 $P(A)\in\lbrace0,1\rbrace$.
+  - 예: $\lbrace\sum X_n\text{ 수렴}\rbrace\in\mathcal T$이지만 $\lbrace\sum X_n=5\rbrace\notin\mathcal T$.
+  - **증명:** $M_n=E[1_A\mid\mathcal F_n]=P(A)$ (독립성). Doob 상향 수렴으로 $M_n\to1_A$ a.s.이므로 $P(A)=1_A$ a.s.
+- **Lévy 하향 수렴 (역방향 마팅게일).** $\mathcal G_{-1}\supset\mathcal G_{-2}\supset\cdots$, $\mathcal G_{-\infty}=\bigcap_n\mathcal G_{-n}$, $Y\in L^1$일 때 $M_{-n}=E[Y\mid\mathcal G_{-n}]\to E[Y\mid\mathcal G_{-\infty}]$가 a.s.와 $L^1$에서 성립한다.
+- **SLLN ($L^1$) 증명:**
+  1. $\mathcal G_{-n}=\sigma(S_n,S_{n+1},\dots)=\sigma(S_n,X_{n+1},X_{n+2},\dots)$로 둔다.
+  2. 대칭성과, $X_{n+1},\dots$가 $(X_1,S_n)$과 독립이라는 사실로 $E[X_1\mid\mathcal G_{-n}]=S_n/n$.
+  3. Lévy 하향 수렴으로 $S_n/n\to E[X_1\mid\mathcal G_{-\infty}]$ (a.s.와 $L^1$).
+  4. 극한은 꼬리 가측이다 (유한 개의 항은 극한에 영향을 주지 않는다). 0-1 법칙으로 상수이고, $L^1$ 수렴에 의해 그 상수는 $EX_1$이다.
+
+### 15.4 11/30 복습 문제: Galton–Watson
+$Z_0=1$이고, 자손 수의 평균이 $m>1$, 분산이 $\sigma^2<\infty$이다.
+1. $E[Z_{n+1}\mid\mathcal F_n]=mZ_n$, $\mathrm{Var}(Z_{n+1}\mid\mathcal F_n)=\sigma^2Z_n$, $EZ_n=m^n$. 따라서 $W_n=Z_n/m^n$은 마팅게일이다.
+2. $E[(W_{n+1}-W_n)^2\mid\mathcal F_n]=\sigma^2Z_n/m^{2n+2}$이므로 $E(W_{n+1}-W_n)^2=\sigma^2/m^{n+2}$이다.
+3. 피타고라스: $EW_n^2=1+\sum_{k<n}\sigma^2/m^{k+2}\to1+\frac{\sigma^2}{m(m-1)}$. $L^2$ 유계이므로 $W_n\to W$가 a.s.와 $L^2$에서 성립하고, $EW=1$, $\mathrm{Var}\,W=\frac{\sigma^2}{m(m-1)}$.
+4. 멸종하면 $W=0$이다. $EW=1$이므로 $P(W>0)>0$이고, 따라서 $P(\text{영원히 생존})\ge P(W>0)>0$.
