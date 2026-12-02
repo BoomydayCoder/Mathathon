@@ -15,3 +15,6 @@ report/app_*_test.*
 *.pyc
 report/notes_tmp/
 report/build_out.txt
+report/main.pdf
+report/finalize_out.txt
+report/pandoc_err*.txt

@@ -27,7 +27,8 @@
 11-27 17:20 경 & 수정 확인과 새 보조정리의 심사를 다시 맡겼으나 사용량 한도로 중단, 결과 없음(통지는 11-30) & \texttt{rounds/critic\_r20\_r21/ followup\_request.md}\\
 11-30 18:51--18:54 & UROP 이름 논의 & 위의 가제\\
 12-01 02:09--02:12 & 산출 파일의 역할 설명; 이 개정 요청(보고서와 README 만으로 이어 갈 수 있게) & ---\\
-12-01 & 이 개정: \S\ref{sec:qa}, 이 부록, README 재작성, 비평 보고 수록(\texttt{21a4ded}); 독립 검토 에이전트가 새 서술을 원자료와 대조해 23건 지적 $\to$ 모두 반영 & \texttt{21a4ded} 이후; \texttt{rounds/critic\_r20\_r21/ handoff\_review.md}\\
+12-01 & 이 개정: \S\ref{sec:qa}, 이 부록, README 재작성, 비평 보고 수록(\texttt{21a4ded}); 독립 검토 에이전트가 새 서술을 원자료와 대조해 23건 지적 $\to$ 모두 반영 & \texttt{21a4ded}--\texttt{c43dfc8}; \texttt{rounds/critic\_r20\_r21/ handoff\_review.md}\\
+12-02 & 저장 점검(모든 회차와 대화의 결과가 보고서·README 에 있는지)과 정리: 초록·서론·요약표·\S7.9·\S7.6 의 긴 서술을 줄이고, 과정 기록(비평 보고, 재검토 요청문)은 부록에서 빼 저장소에만 두었으며, README 를 짧게 다시 씀. 연구 내용 변화 없음 & 브랜치 최신\\
 \bottomrule
 \end{longtable}}
 
@@ -125,6 +126,6 @@ Mordell--Weil 재정식화 & 11 & 검증 1 & Gross, Dummigan 원문\\
 \item 13회차의 \texttt{scan.py} 는 작업 디렉터리의 \texttt{scan\_results.json} (커밋된 파일)을 덮어쓴다 --- 실행 뒤 \texttt{git checkout} 으로 되돌리거나 복사본에서 실행한다.
 \item \texttt{orchestrator\_check/chk.py} 는 인자가 없으면 $p=13,37$ 만 계산한다(예: \texttt{python3 orchestrator\_check/chk.py 13 37 61 277 661}).
 \item 빌드 경고(한글 이탤릭 글꼴 대체, 작은 overfull 상자)는 외관상의 것이다.
-\item \texttt{report/main.pdf} 는 빌드 산출물이고, 결과물은 \texttt{sphere\_packing\_report.pdf} 다.
+\item \texttt{report/main.pdf} 는 빌드 산출물(저장소에는 넣지 않음)이고, 결과물은 \texttt{sphere\_packing\_report.pdf} 다.
 \item 하위 에이전트는 사용량 한도로 중간에 멈출 수 있다(11월 27일의 재검토가 그랬다). 멈춘 작업의 요청문은 저장해 두고 다시 실행한다.
 \end{itemize}
