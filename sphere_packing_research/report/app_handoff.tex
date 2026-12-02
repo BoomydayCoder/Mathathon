@@ -1,4 +1,4 @@
-이 부록은 다른 세션이나 다른 사람이 \emph{이 보고서와 저장소의 \texttt{sphere\_packing\_research/README.md} 두 파일만으로} 작업을 이어 갈 수 있도록, 현황·이력·요청과 규칙·검증 현황·열린 과제·환경·문서 구조를 한곳에 모은 것이다(2026년 12월 1일 기준). 같은 내용을 README 에도 적었다. 연구 내용 자체는 본문(\S\ref{sec:summary} 의 요약표, \S\ref{sec:conclusion} 의 빈틈과 과제, \S\ref{sec:qa} 의 질의응답)과 부록 \ref{app:log} 의 연구 로그 전문에 있다.
+이 부록은 다른 세션이나 다른 사람이 \emph{이 보고서와 저장소의 \texttt{sphere\_packing\_research/README.md} 두 파일만으로} 작업을 이어 갈 수 있도록, 현황·이력·요청과 규칙·검증 현황·열린 과제·환경·문서 구조를 한곳에 모은 것이다(2026년 12월 2일 기준). README 에는 이 부록의 요약을 적었다. 연구 내용 자체는 본문(\S\ref{sec:summary} 의 요약표, \S\ref{sec:conclusion} 의 빈틈과 과제, \S\ref{sec:qa} 의 질의응답)과 부록 \ref{app:log} 의 연구 로그 전문에 있다.
 
 \subsection{현황 한눈에 보기}
 \begin{itemize}
@@ -43,14 +43,15 @@
 \item ``README, 보고서 PDF, \texttt{research\_log.md} 에 모두 반영'' (11-27 16:15) --- \texttt{d20792a}, \texttt{c18eae6}.
 \item ``UROP 의 이름을 지어 달라(하한 개선 중심, 짧게)'', ``Symmetry 는 빼고 Sphere 를 넣어라'' (11-30) --- 위의 가제.
 \item 산출 파일 다섯 개의 역할 질문 (12-01) --- 최종 결과물은 README, PDF, \texttt{research\_log.md}; \texttt{sec\_post.tex}, \texttt{log\_r20\_r21.md}, 점검 README 는 빌드용 원본과 근거 기록이라고 답함.
-\item ``모든 결과와 연구를 보고서와 README 에 완벽하게 반영해 다른 세션에서 두 파일만으로 진행 상황을 알 수 있게'' (12-01) --- 이 판.
+\item ``모든 결과와 연구를 보고서와 README 에 완벽하게 반영해 다른 세션에서 두 파일만으로 진행 상황을 알 수 있게'' (12-01) --- \texttt{21a4ded}--\texttt{c43dfc8}.
+\item ``지금까지의 결과가 README 와 보고서에 잘 저장되었는지 점검하고, 필요 없거나 너무 길게 돌아간 부분을 정리'' (12-02) --- 저장 점검과 정리(이 판; 연구 내용 변화 없음).
 \end{enumerate}
 
 \subsection{작업 규칙 (이어서 작업할 때 지킬 것)}
 \begin{itemize}
 \item 사용자와는 한국어로 대화한다. 보고서와 로그도 한국어(하위 에이전트의 증명 노트는 영문 그대로 수록).
 \item 모든 주장에 지위를 붙인다: [증명됨], [증명됨(계산기)], [증명됨·인용 정리 전제], [모형에서 증명], [조건부], [추측], [휴리스틱], [수치관찰], [실패]. ``사람의 검증 없음'' 을 숨기지 않고, 근거보다 넓게 쓰지 않는다(20·21회차의 비평에서 실제로 이런 과장이 발견되었다).
-\item 새 증명은 반박하도록 지시한 독립 AI 심사 에이전트에게 보이고, 그 보고를 그 회차 폴더에 원문 그대로 저장한다(지금까지의 위치: \texttt{referee*.md} 파일 또는 \texttt{referee/} 하위 폴더, 6회차는 \texttt{referee1/}, \texttt{referee2/}, 18회차는 \texttt{report.md}; 색인은 부록 \ref{app:files}). 심사를 못 받은 것은 그렇다고 적는다.
+\item 새 증명은 반박하도록 지시한 독립 AI 심사 에이전트에게 보이고, 그 보고를 그 회차 폴더에 원문 그대로 저장한다(지금까지의 위치: \texttt{referee*.md} 파일 또는 \texttt{referee/} 하위 폴더, 18회차는 \texttt{report.md}; 6회차의 심사 판정은 연구 로그에만 있고 \texttt{referee1/}, \texttt{referee2/} 에는 검산 스크립트만 있다; 색인은 부록 \ref{app:files}). 심사를 못 받은 것은 그렇다고 적는다.
 \item 막힌 곳과 실패의 이유를 정확히 기록한다. 실패한 접근은 새 근거가 있을 때만 다시 본다.
 \item 시간 기록: 시간 제한 루프의 기록 종료 시각(11-25 10:39:49 UTC, 255분)은 고정된 기록이다. \texttt{report/finalize.sh} 는 시각을 새로 찍지 않는다.
 \item git: 저장소 \url{https://github.com/BoomydayCoder/Mathathon}, 브랜치 \texttt{claude/laughing-allen-mobk2e}. 변경할 때마다 커밋하고 푸시한다. 사용자가 요청하지 않으면 pull request 를 만들지 않는다.
@@ -89,7 +90,7 @@ Mordell--Weil 재정식화 & 11 & 검증 1 & Gross, Dummigan 원문\\
 
 \subsection{열린 문제와 다음 할 일 (우선순위)}
 \begin{enumerate}
-\item \textbf{검증 부채부터.} (a) 21회차의 새 보조정리와 명제의 독립 심사 --- 중단된 요청문(\texttt{rounds/critic\_r20\_r21/followup\_request.md})을 그 머리말의 안내대로 새 에이전트에 맞게 고쳐 다시 실행한다. (b) 20회차 정리 \ref{thm:ideal} 의 증명 점검과 Nebe (1998) 대조. (c) 정리 \ref{thm:D}, \ref{thm:E}, E$'$ 의 사람에 의한 검증(전문가 검토), Gargava 정리 16 의 바탕인 Weil 환원 이론의 확인. (d) $\mathcal O(W_p)$ 의 극대성 확인(10회차 빌더의 보고에만 의존; $p\ge37$ 에 정리 E$'$ 를 쓰려면 필요).
+\item \textbf{검증 부채부터.} (a) 21회차의 새 보조정리와 명제의 독립 심사 --- 중단된 요청문(\texttt{rounds/critic\_r20\_r21/followup\_request.md})을 다시 실행한다. 새 에이전트에게는 먼저 같은 폴더의 \texttt{report.md} (첫 비평의 19건)를 읽게 하고, 경로가 다르면 고치며, 번호는 \texttt{d20792a} 기준이므로 그때의 명제 7.20, 7.21 과 수치관찰 7.22 를 지금의 7.21, 7.22, 7.23 으로 읽게 한다. (b) 20회차 정리 \ref{thm:ideal} 의 증명 점검과 Nebe (1998) 대조. (c) 정리 \ref{thm:D}, \ref{thm:E}, E$'$ 의 사람에 의한 검증(전문가 검토), Gargava 정리 16 의 바탕인 Weil 환원 이론의 확인. (d) $\mathcal O(W_p)$ 의 극대성 확인(10회차 빌더의 보고에만 의존; $p\ge37$ 에 정리 E$'$ 를 쓰려면 필요).
 \item \textbf{$p=61$ 의 결정} (유한한 계산; 성공하면 정리 E$'$ 와 $\mathcal O(W_{61})$ 의 극대성 아래에서 $11.6\,n^2$). 먼저 12회차의 부동소수 $\Gamma$ 탐색을 독립적으로 재현한다(정수 연산 부분은 이미 재현됨). \texttt{rounds/R20\_infinitely\_many\_stable/ideal\_model.py} 의 정확한 정수 Gram 행렬로 랭크 120 의 $W_{61}$ 전체를 $t$-원 위에서 BKZ/가지치기 열거로 탐색; Hilbert 모듈러 theta 급수; 비주 직선(열거 반지름을 $\sqrt p/2$ 배).
 \item \textbf{벡터 조건을 무한히 많은 $p$ 에서 증명}: $q=(p+1)/2$ 가 소수일 때의 두 번째 ideal 구조($\Q(\zeta_{4q},\sqrt p)$; 미검증 스케치)와 첫 구조를 함께 쓴다. 부분 문제: Craig 격자 $A_{p-1}^{((3p+1)/8)}$ 의 최소노름이 $p-1$ 인가, ideal 류 $[\mathfrak P^{(p-1)/4}]$ 가 자명한가. 비주 직선과 고차원 부분공간은 별도 문제다(명제 \ref{prop:hermite}).
 \item \textbf{몫곡선 격자의 산술}: $L_{24}(p)$ 가 Leech 인지 Niemeier 인지의 법칙(근 없음: $p=13,277,421,541,733,757,\dots$; 근 144개: $37,157,661,\dots$; 근 720개: $61,397,613,\dots$), 그리고 $p\ge61$ 에서 $N(q')\ge9$ 의 증명(\S\ref{sec:p61}, 수치관찰 \ref{obs:r20scan}).

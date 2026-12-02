@@ -20,5 +20,7 @@ done
 ./build_notes.sh
 xelatex -interaction=nonstopmode -halt-on-error main.tex > build1.log 2>&1 || { tail -40 build1.log; exit 1; }
 xelatex -interaction=nonstopmode -halt-on-error main.tex > build2.log 2>&1 || { tail -40 build2.log; exit 1; }
+# third pass: a fresh checkout has no .aux/.toc, and the contents page numbers settle only on the third run
+xelatex -interaction=nonstopmode -halt-on-error main.tex > build3.log 2>&1 || { tail -40 build3.log; exit 1; }
 grep -c "Missing character" main.log || true
 grep -n "undefined" main.log | head -20 || true
