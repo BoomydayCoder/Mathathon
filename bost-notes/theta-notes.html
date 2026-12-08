@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>θ-불변량 스터디 노트</title>
-<meta name="claude:search" content="Korean study notes on the theta invariants of Euclidean lattices from Bost's monograph, with formulas typeset by KaTeX. Explains what h0_theta and h1_theta mean, their exact relation to the Arakelov degree through the Poisson–Riemann–Roch formula, and gives a full proof, then sets out the function-field counterparts (indicator functions, counting sections, Schmidt and Hecke zeta functions) and the motivation of the Arakelov degree from the degree of line bundles on curves, and what cohomology H0 and H1 mean. An interactive slider shows the lattice points of a rank-one lattice and plots its theta invariants. Lecture notes, math handout.">
+<meta name="claude:search" content="Korean study notes on the theta invariants of Euclidean lattices from Bost's monograph, with formulas typeset by KaTeX. Explains what h0_theta and h1_theta mean, their exact relation to the Arakelov degree through the Poisson–Riemann–Roch formula, and gives a full proof, then sets out the function-field counterparts (indicator functions, counting sections, Schmidt and Hecke zeta functions) and the motivation of the Arakelov degree from the degree of line bundles on curves, what cohomology H0 and H1 mean, and why infinite-dimensional lattices are needed. An interactive slider shows the lattice points of a rank-one lattice and plots its theta invariants. Lecture notes, math handout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -68,7 +68,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 $$h^0_\theta(\overline E)-h^1_\theta(\overline E)=\widehat{\deg}\,\overline E\qquad(K=\mathbb Q)$$
 </div></header>
 
-<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a><a href="#s5">5. 차수의 동기</a><a href="#s6">6. 코호몰로지</a></nav>
+<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a><a href="#s5">5. 차수의 동기</a><a href="#s6">6. 코호몰로지</a><a href="#s7">7. 왜 무한차원인가</a></nav>
 
 <section class="band" id="fig"><div class="wrap">
 <h2>그림: 계수 1 격자 $\mathcal O(t)$</h2>
@@ -453,7 +453,75 @@ $$\Bigl|\operatorname{covol}(\overline E)\sum_{v\in E}e^{-\pi\|x-v\|^2}-1\Bigr|\
 <li>Forster, <i>Lectures on Riemann Surfaces</i>: Mittag-Leffler 문제, 두 열린집합으로 정의한 $H^1$, Riemann–Roch, Serre 쌍대성이 아주 구체적으로 나와요. 복소해석만 알면 읽을 수 있어요.</li>
 <li>Stichtenoth 1장: 같은 내용을 아델(repartition)로 순수 대수적으로 다뤄요.</li>
 </ul>
-<p class="foot">절과 식 번호는 Bost의 arXiv:1512.08946v2 기준이에요. 수식은 KaTeX로 조판했어요.</p>
+</div></section>
+
+<section class="band" id="s7"><div class="wrap">
+<h2>7. 왜 무한차원이 필요한가: 코호몰로지와 함께</h2>
+<p>한 줄로 말하면 이래요.</p>
+<ul>
+<li>디오판투스 문제에 나오는 대상(정수계수 멱급수 + 해석적 연속)은 처음부터 <b>무한 계수</b>예요.</li>
+<li>이걸 대수화하는 기하적 논증은 "무한차원 공간의 $h^0$가 사실 유한하다"를 <b>코호몰로지의 부분가법성</b>으로 보이는 거예요.</li>
+<li>그 논증을 산술로 옮기려면 무한 계수 대상의 $h^0_\theta$, $h^1_\theta$가 필요해요.</li>
+</ul>
+
+<h3>1. 기하에서도 무한차원 공간은 자연스럽게 생겨요</h3>
+<p>사영곡선 위 벡터다발의 $H^0$, $H^1$은 유한차원이지만, 조금만 벗어나면 무한차원이 돼요. 출처는 두 가지예요.</p>
+<table class="stack"><thead><tr><th>출처</th><th>예</th><th>극한의 종류</th><th>산술판</th></tr></thead><tbody>
+<tr><td>형식 근방 (formal)</td><td>$k[[X]]=\varprojlim k[X]/(X^{n})$, $\Gamma(\widehat V,L)=\varprojlim_n\Gamma(V_n,L)$</td><td>사영극한 (pro)</td><td>$\mathbb Z[[X]]$ + Hardy 노름 $\widehat H(R)$</td></tr>
+<tr><td>아핀 / 비고유 (affine)</td><td>$k[X]=\bigcup_n\{\deg\le n\}$, 아핀 사상의 직상 $f_*\mathcal O_V$</td><td>귀납극한 (ind)</td><td>$\mathbb Z[X]$ + 원 위의 $L^2$ 노름</td></tr>
+</tbody></table>
+
+<h3>2. 기하의 핵심 논증: 형식 단면이 유한차원임을 코호몰로지로 보이기</h3>
+<p>곡선 $C$를 따라가는 형식곡면 $\widehat V$와 그 $n$차 무한소 근방 $V_n$을 생각해요(Bost 10.2.4절). 법다발을 $N=N_C\widehat V$라 하면 완전열 $0\to L|_C\otimes N^{\vee\otimes n}\to L|_{V_n}\to L|_{V_{n-1}}\to0$이 있고, 긴 완전열의 앞부분에서 다음을 얻어요.</p>
+$$0\to\Gamma(C,L|_C\otimes N^{\vee\otimes n})\to\Gamma(V_n,L)\to\Gamma(V_{n-1},L)\qquad\text{(Bost (10.2.13))}.$$
+<p>그래서 6절의 부분가법성으로 다음이 나와요.</p>
+$$\dim\Gamma(V_n,L)\le\dim\Gamma(V_{n-1},L)+h^0\bigl(C,L|_C\otimes N^{\vee\otimes n}\bigr)\quad\Longrightarrow\quad \dim\Gamma(\widehat V,L)\le\sum_{n\ge0}h^0\bigl(C,L|_C\otimes N^{\vee\otimes n}\bigr).$$
+<ul>
+<li>$\deg N>0$(pseudo-concave)이면 $n$이 클 때 $L|_C\otimes N^{\vee\otimes n}$의 차수가 음수가 되어 $h^0=0$이에요. 그래서 합이 <b>유한</b>해요.</li>
+<li>$L^{\otimes D}$에 대해서는 $n\lesssim D\deg L/\deg N$까지만 항이 살아남고, 각 항이 대략 $D\deg L-n\deg N$이라서 합이 $O(D^2)$예요(Prop. 10.2.7).</li>
+<li>이 $O(D^2)$가 Chow, Andreotti–Hartshorne식 대수화 증명의 상한이에요.</li>
+</ul>
+
+<h3>3. 산술판: 같은 논증, 다른 재료 (개략)</h3>
+<table class="stack"><thead><tr><th>기하</th><th>산술 (Bost)</th></tr></thead><tbody>
+<tr><td>$\Gamma(\widehat V,L)=\varprojlim\Gamma(V_n,L)$</td><td>pro-에르미트 벡터다발 $\Gamma_{L^2}(\widetilde V,\overline L^{\otimes D})=\varprojlim E_n$ (5장, 10.6절)</td></tr>
+<tr><td>층 $L|_C\otimes N^{\vee\otimes n}$</td><td>핵 $S_n$: 에르미트 직선다발 $\approx\overline N^{\vee\otimes n}\otimes P^*\overline L^{\otimes D}$, 노름은 capacity로 잼 (10.5절)</td></tr>
+<tr><td>$\dim$의 부분가법성</td><td>$h^0_\theta(\overline E_n)\le h^0_\theta(\overline E_{n-1})+h^0_\theta(\overline S_n)$ (2.8절)</td></tr>
+<tr><td>극한: 정수 수열이라 결국 상수 (자명)</td><td><b>Thm 7.1.1:</b> $\sum_n h^0_\theta(\overline S_n\otimes\mathcal O(\varepsilon))\lt\infty$이면 $h^0_\theta(\varprojlim\overline E_n)=\lim h^0_\theta(\overline E_n)\le\sum_n h^0_\theta(\overline S_n)$</td></tr>
+<tr><td>$\deg N>0$</td><td>$\widehat{\deg}\,\overline N_P\widetilde V>0$ (산술적 pseudo-concavity)</td></tr>
+<tr><td>$\dim\Gamma(\widehat V,L^{\otimes D})=O(D^2)$</td><td>$h^0_\theta\bigl(\Gamma_{L^2}(\widetilde V,\overline L^{\otimes D})\bigr)=O(D^2)$ (Thm 10.7.1)</td></tr>
+</tbody></table>
+<p>$\widehat{\deg}\,\overline S_n\approx Da-nb$ ($b=\widehat{\deg}\,\overline N_P\widetilde V$)라고 보면 $h^0_\theta(\overline S_n)\approx(Da-nb)^{+}+\eta$예요. $b>0$이면 이게 합할 수 있는 수열이고, 합은 대략 $\sum_n(Da-nb)^{+}\approx\frac{(Da)^2}{2b}=O(D^2)$예요. 가장 단순한 모델이 Hardy 공간이에요.</p>
+$$h^0_\theta\bigl(\widehat H(R)\otimes\mathcal O(\delta)\bigr)=\sum_{n\ge0}\tau\bigl(R^{2n}e^{-2\delta}\bigr)\ \sim\ \frac{\delta^2}{2\log R}\qquad(\delta\to\infty,\ R>1;\ \text{Prop. 6.4.3}).$$
+<p>여기서 $\delta\leftrightarrow Da$, $\log R\leftrightarrow b$예요.</p>
+
+<h3>4. 그냥 유한 근사의 극한을 쓰면 안 되나?</h3>
+<ul>
+<li><b>기하:</b> 차원은 정수라서, 증가하면서 위로 유계인 수열은 결국 상수예요. 극한이 자명해요(9장의 Mittag-Leffler 논증).</li>
+<li><b>산술:</b> 무한 계수 pro 대상이면 <b>항상</b> $\limsup h^0_\theta(\text{유한 몫})=+\infty$예요(Prop. 6.2.1). 극한이 존재해도 사영계 선택에 따라 달라질 수 있어요. 그래서 하한판 $h^0_\theta$, 상한판 $\overline h^0_\theta$를 따로 정의하고, Thm 7.1.1로 둘이 같아지는 조건(summability)을 찾아야 해요. 7장에 측도론이 필요한 이유가 이거예요.</li>
+<li><b>Riemann–Roch를 쓸 수 없어요:</b> 무한 계수에서는 covolume이 의미가 없어서 $\widehat{\deg}$가 정의되지 않아요. 그러면 $\chi=h^0-h^1=\widehat{\deg}+\cdots$도 쓸 수 없어서 $h^0$와 $h^1$을 <b>따로</b> 다뤄야 해요. 기하에서도 형식 근방의 $H^0$은 유한해도 $H^1$은 무한일 수 있어요.</li>
+<li><b>θ-불변량만 살아남는 이유:</b> 단조성과 부분가법성이 <b>계수에 의존하는 오차항 없이</b> 성립하기 때문이에요(서론 0.1.3절). $h^0_{\mathrm{Ar}}$는 $h^0_\theta$와 $\tfrac{\operatorname{rk}}{2}\log\operatorname{rk}$ 정도만큼 차이가 나서(3.1절) 계수가 무한으로 가면 쓸 수 없어요.</li>
+</ul>
+
+<h3>5. 두 방향: pro와 $h^0$, ind와 $h^1$</h3>
+<table class="stack"><thead><tr><th></th><th>pro (사영극한)</th><th>ind (귀납극한)</th></tr></thead><tbody>
+<tr><td>예</td><td>$\mathbb Z[[X]]$ + Hardy 노름</td><td>$\mathbb Z[X]$ + 원 위 $L^2$ 노름</td></tr>
+<tr><td>기하 모델</td><td>형식 근방 $\widehat V$</td><td>아핀 스킴, 비고유 사상의 직상</td></tr>
+<tr><td>물어볼 것</td><td>$h^0$가 유한한가?</td><td>$h^1$이 유한하거나 0인가?</td></tr>
+<tr><td>기하 정리</td><td>pseudo-concave이면 $\dim\Gamma(\widehat V,L)\lt\infty$이고 대수화돼요(Prop. 10.2.7, Thm 10.2.8)</td><td>Serre: 아핀 ⇔ $H^1=0$. Grauert: 영단면이 수축됨 ⇔ ample</td></tr>
+<tr><td>산술 정리</td><td>θ-finite(Thm 10.7.1)이면 대수화(Thm 10.8.1)</td><td>$\overline L=\mathcal O(\lambda)$ 위에서 $h^1_\theta(\pi_*\mathcal O_V)\lt\infty$ ⇔ $\lambda>0$ (Bost–Charles 0.2.4.3절)</td></tr>
+<tr><td>책</td><td>Bost (2020), 이 책</td><td>Bost–Charles (2024), 두 번째 PDF</td></tr>
+</tbody></table>
+<p>두 방향은 쌍대성 $h^1_\theta(\overline F)=h^0_\theta(\overline F^{\vee})$(Prop. 6.1.1)로 이어져 있어요. 기하의 Serre 쌍대성에 해당해요.</p>
+
+<h3>정리</h3>
+<p>무한차원 논의가 필요한 이유는 세 가지예요.</p>
+<ol>
+<li>디오판투스 기하의 자연스러운 대상(형식 멱급수, 아핀 스킴의 단면)이 무한 계수예요.</li>
+<li>이들을 다루는 기하적 논증이 "부분가법성으로 무한차원 공간의 $h^0$나 $h^1$을 유한한 조각들의 합으로 묶는" 코호몰로지 논증이에요.</li>
+<li>그 논증의 산술판에는 차수(따라서 Riemann–Roch)가 없어서, 계수 없이 성립하는 θ-불변량의 성질과 극한 정리(7장)가 필요해요.</li>
+</ol>
+<p class="foot">절과 식 번호는 Bost의 arXiv:1512.08946v2 기준이에요. 3번의 $\widehat{\deg}\,\overline S_n\approx Da-nb$는 직관을 위한 개략이고, 실제 증명(10.7절)은 Schwarz 보조정리로 노름을 추정해요. 수식은 KaTeX로 조판했어요.</p>
 </div></section>
 
 <script>
