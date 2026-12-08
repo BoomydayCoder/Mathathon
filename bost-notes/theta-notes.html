@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>θ-불변량 스터디 노트</title>
-<meta name="claude:search" content="Korean study notes on the theta invariants of Euclidean lattices from Bost's monograph, with formulas typeset by KaTeX. Explains what h0_theta and h1_theta mean, their exact relation to the Arakelov degree through the Poisson–Riemann–Roch formula, and gives a full proof, then sets out the function-field counterparts (indicator functions, counting sections, Schmidt and Hecke zeta functions). An interactive slider shows the lattice points of a rank-one lattice and plots its theta invariants. Lecture notes, math handout.">
+<meta name="claude:search" content="Korean study notes on the theta invariants of Euclidean lattices from Bost's monograph, with formulas typeset by KaTeX. Explains what h0_theta and h1_theta mean, their exact relation to the Arakelov degree through the Poisson–Riemann–Roch formula, and gives a full proof, then sets out the function-field counterparts (indicator functions, counting sections, Schmidt and Hecke zeta functions) and the motivation of the Arakelov degree from the degree of line bundles on curves. An interactive slider shows the lattice points of a rank-one lattice and plots its theta invariants. Lecture notes, math handout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -68,7 +68,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 $$h^0_\theta(\overline E)-h^1_\theta(\overline E)=\widehat{\deg}\,\overline E\qquad(K=\mathbb Q)$$
 </div></header>
 
-<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a></nav>
+<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a><a href="#s5">5. 차수의 동기</a></nav>
 
 <section class="band" id="fig"><div class="wrap">
 <h2>그림: 계수 1 격자 $\mathcal O(t)$</h2>
@@ -302,6 +302,92 @@ $$\xi_K(s)\ \propto\ \int_{\widehat{\operatorname{Pic}}(\mathcal O_K)}\bigl(e^{h
 <li>Stichtenoth, <i>Algebraic Function Fields and Codes</i> 1장: 함수체의 Riemann–Roch를 아델(repartition)로 증명해요.</li>
 <li>van der Geer–Schoof (2000): 위 제타 함수 공식과 $h^0_\theta$의 성질을 다뤄요.</li>
 </ul>
+</div></section>
+
+<section class="band" id="s5"><div class="wrap">
+<h2>5. Arakelov 차수의 동기: 함수체의 차수에서 출발하기</h2>
+<p>Bost의 정의 (1.3.1)–(1.3.2)는 곡선 위 직선다발의 차수를 "유한한 점"과 "무한원점"으로 나눠 쓴 식을 그대로 수체로 옮긴 거예요. 다섯 단계로 따라가 볼게요.</p>
+
+<h3>1단계. 곡선의 차수는 단면 하나의 영점을 센 것</h3>
+<p>$\mathbb F_q$ 위의 매끄러운 사영곡선 $C$, 직선다발 $L$, 0이 아닌 유리 단면 $s$에 대해 차수는 다음과 같아요.</p>
+$$\deg L:=\deg\operatorname{div}(s)=\sum_{P\in C}\operatorname{ord}_P(s)\,\deg P.$$
+<ul>
+<li>$\deg P=[k(P):\mathbb F_q]$이고, $\#k(P)=q^{\deg P}$예요.</li>
+<li>$s$ 대신 $fs$ ($f\in F^\times$)를 쓰면 $\operatorname{div}(fs)=\operatorname{div}(f)+\operatorname{div}(s)$예요. 사영곡선에서는 $\deg\operatorname{div}(f)=0$(영점 개수 = 극점 개수)이라서 값이 변하지 않아요.</li>
+<li>이렇게 $s$와 무관한 건 <b>모든 점</b>을 다 셀 때만이에요. 아핀 곡선에서는 실패해요. 예를 들어 $\mathbb A^1$에서 $\dim k[t]/(f)=\deg f$는 $f$에 따라 달라요.</li>
+</ul>
+
+<h3>2단계. 점을 "유한"과 "무한"으로 나누기</h3>
+<p>유한 개의 점 $\Sigma$를 골라 $U=C\setminus\Sigma$가 아핀 곡선이 되게 해요. 예를 들면 $C=\mathbb P^1$, $U=\mathbb A^1$, $\Sigma=\{\infty\}$예요.</p>
+<ul>
+<li>$A=\mathcal O(U)$는 Dedekind 환이에요(예: $\mathbb F_q[t]$).</li>
+<li>$M=\Gamma(U,L)$은 계수 1 사영 $A$-가군이에요.</li>
+<li>$s\in M$, 즉 $U$ 위에서 극점이 없는 단면으로 잡아요.</li>
+</ul>
+<p>그러면 다음이 성립해요.</p>
+$$\sum_{P\in U}\operatorname{ord}_P(s)\,\deg P=\dim_{\mathbb F_q}(M/As).$$
+<p>몫 $M/As$는 $s$의 영점들에 모여 있는 유한 가군이에요. 점 $P$에서 그 길이가 $\operatorname{ord}_P(s)$이고, 각 단순 조각 $k(P)$의 차원이 $\deg P$이기 때문이에요. 따라서 차수는 이렇게 나뉘어요.</p>
+$$\deg L=\dim_{\mathbb F_q}(M/As)+\sum_{P\in\Sigma}\operatorname{ord}_P(s)\,\deg P.$$
+
+<h3>3단계. $\log q$를 곱하고, 무한원점의 정보를 노름으로 바꾸기</h3>
+<ul>
+<li>$\dim_{\mathbb F_q}(M/As)\cdot\log q=\log\#(M/As)$예요. 차원을 개수의 로그로 바꾼 거예요.</li>
+<li>무한원점 $P\in\Sigma$에서 $L$의 정보는, 1차원 $F_P$-벡터공간 $L\otimes F_P$ 안의 격자 $L_P$(국소 생성원이 만드는 $\mathcal O_P$-가군)예요.</li>
+<li>이 격자는 그것을 단위공으로 갖는 비아르키메데스 노름 $\|\cdot\|_P$와 같은 정보예요. $$\|s\|_P:=\#k(P)^{-\operatorname{ord}_P(s)}=q^{-\operatorname{ord}_P(s)\deg P},\qquad \operatorname{ord}_P(s)\,\deg P\cdot\log q=-\log\|s\|_P.$$</li>
+</ul>
+<p>합치면 곡선의 차수가 Bost의 (1.3.1)과 똑같은 모양이 돼요.</p>
+<div class="key">$$\deg L\cdot\log q=\log\#(M/As)-\sum_{P\in\Sigma}\log\|s\|_P$$</div>
+
+<h3>4단계. 수체로 옮기기</h3>
+<table class="stack"><thead><tr><th>곡선</th><th>수체</th></tr></thead><tbody>
+<tr><td>$A=\mathcal O(U)$, 예: $\mathbb F_q[t]$</td><td>$\mathcal O_K$, 예: $\mathbb Z$</td></tr>
+<tr><td>무한원점 $\Sigma$</td><td>무한소수, 즉 매장 $\sigma:K\hookrightarrow\mathbb C$</td></tr>
+<tr><td>$M=\Gamma(U,L)$</td><td>사영 $\mathcal O_K$-가군 $L$</td></tr>
+<tr><td>무한원점의 격자 = 비아르키메데스 노름 $\|\cdot\|_P$</td><td>에르미트 노름 $\|\cdot\|_\sigma$</td></tr>
+<tr><td>$\log\#(M/As)$</td><td>$\log|L/\mathcal O_Ks|$</td></tr>
+</tbody></table>
+<ul>
+<li>$\mathbb R$나 $\mathbb C$에는 $\mathcal O_P$에 해당하는 콤팩트 열린 부분환이 없어서 "격자"를 줄 수 없어요. 그래도 노름은 줄 수 있어요.</li>
+<li>그래서 무한소수에서의 정수 구조를 노름으로 대신해요. 이것이 에르미트 벡터다발 $\overline L=(L,(\|\cdot\|_\sigma)_\sigma)$를 이렇게 정의하는 동기예요.</li>
+<li>노름 중에서도 에르미트 노름을 쓰는 건 쌍대, 텐서곱, 직합이 잘 정의되고 가우스 함수(4절)와 맞물리기 때문이에요.</li>
+</ul>
+<p>이렇게 옮기면 3단계의 식이 정확히 (1.3.1)이 돼요.</p>
+$$\widehat{\deg}\,\overline L:=\log|L/\mathcal O_Ks|-\sum_{\sigma:K\hookrightarrow\mathbb C}\log\|s\|_\sigma.$$
+<p>복소 소수는 켤레 매장 $\sigma,\bar\sigma$로 두 번 세져요. 함수체에서 차수 2인 점을 $\deg P=2$로 세는 것과 같은 역할이에요.</p>
+
+<h3>5단계. 유한 부분을 소수별로 쪼개기: (1.3.2)</h3>
+<p>2단계의 $\dim(M/As)=\sum_{P\in U}\operatorname{ord}_P(s)\deg P$에 해당하는 것이 3절 1단계에서 증명한 $\log|L/\mathcal O_Ks|=\sum_{\mathfrak p}v_{\mathfrak p}(s)\log N\mathfrak p$예요. 그래서 (1.3.2)는 모든 소수에 대한 국소 기여의 합이고, 곡선의 차수 공식과 한 줄씩 대응해요.</p>
+$$\widehat{\deg}\,\overline L=\underbrace{\sum_{\mathfrak p}v_{\mathfrak p}(s)\,\log N\mathfrak p}_{\text{finite places}}\ \underbrace{-\sum_{\sigma}\log\|s\|_\sigma}_{\text{infinite places}}\qquad\longleftrightarrow\qquad \deg L\cdot\log q=\sum_{P\in C}\operatorname{ord}_P(s)\,\log\#k(P).$$
+<ul>
+<li>즉 $\widehat{\deg}$는 "Arakelov 인자" $\widehat{\operatorname{div}}(s)=\sum_{\mathfrak p}v_{\mathfrak p}(s)\,[\mathfrak p]+\sum_\sigma(-\log\|s\|_\sigma)\,[\sigma]$의 차수예요.</li>
+<li>점의 무게는 $\deg[\mathfrak p]=\log N\mathfrak p$, $\deg[\sigma]=1$이에요.</li>
+<li>무한소수에서의 "영점 차수" $-\log\|s\|_\sigma$는 정수가 아니라 실수예요.</li>
+</ul>
+
+<h3>예: $\mathbb P^1$ 위의 $\mathcal O(d)$와 $\operatorname{Spec}\mathbb Z$ 위의 $\mathcal O(\lambda)$</h3>
+<table class="stack"><thead><tr><th>P¹ 위의 O(d)</th><th>Spec ℤ 위의 O(λ)</th></tr></thead><tbody>
+<tr><td>$M=\mathbb F_q[t]$, 단면 $s=f$</td><td>$L=\mathbb Z$, 단면 $s=n$</td></tr>
+<tr><td>$\log\#(M/fM)=\deg f\cdot\log q=\log|f|_\infty$</td><td>$\log|\mathbb Z/n\mathbb Z|=\log|n|_\infty$</td></tr>
+<tr><td>$\operatorname{ord}_\infty(f)=d-\deg f$이므로 $\|f\|_\infty=|f|_\infty\,q^{-d}$</td><td>$\|n\|=|n|_\infty\,e^{-\lambda}$</td></tr>
+<tr><td>$\deg\cdot\log q=\log|f|_\infty-\log\bigl(|f|_\infty q^{-d}\bigr)=d\log q$</td><td>$\widehat{\deg}=\log|n|_\infty-\log\bigl(|n|_\infty e^{-\lambda}\bigr)=\lambda$</td></tr>
+</tbody></table>
+<ul>
+<li>두 경우 모두 첫 항은 단면을 바꾸면 변하는 부분(유한 쪽에서 센 크기)이에요.</li>
+<li>둘째 항, 즉 무한원점의 기여가 그 변화를 정확히 상쇄해요.</li>
+<li>$\mathbb F_q(t)$의 무한원점 절댓값 $|f|_\infty=q^{\deg f}$와 $\mathbb Q$의 보통 절댓값 $|n|_\infty$가 같은 역할을 한다는 것도 보여요.</li>
+</ul>
+
+<h3>또 다른 동기: Euler 지표로 본 차수</h3>
+<p>곡선에서는 Riemann–Roch를 차수의 정의로 읽을 수도 있어요: $\deg V=\chi(V)-\operatorname{rk}V\cdot\chi(\mathcal O_C)$. 수체에서 Euler 지표를 $\chi(\overline E):=-\log\operatorname{covol}(\pi_*\overline E)$로 두면(Neukirch 3장 §8의 Euler–Minkowski 지표) $\chi(\overline{\mathcal O}_K)=-\tfrac12\log|\Delta_K|$이고, 다음이 성립해요.</p>
+$$\widehat{\deg}\,\overline E=\chi(\overline E)-\operatorname{rk}E\cdot\chi(\overline{\mathcal O}_K).$$
+<p>$\chi=-\log\operatorname{covol}$이 자연스러운 이유도 4절의 아델 관점에서 보여요.</p>
+<ul>
+<li>함수체에서는 완전열 $0\to H^0\to L(D)\to\mathbb A_F/F\to H^1\to0$에서 $q^{\chi(D)}=\operatorname{vol}(L(D))/\operatorname{vol}(\mathbb A_F/F)$가 나와요.</li>
+<li>격자에서는 $\operatorname{vol}(L(D))=\int\mathbf 1_{L(D)}$ 자리에 가우스 함수의 적분 $\int e^{-\pi\|x\|^2}dx=1$이 들어가요.</li>
+<li>$\operatorname{vol}(\mathbb A_F/F)$ 자리에는 $\operatorname{vol}(E_{\mathbb R}/E)=\operatorname{covol}(\overline E)$가 들어가요.</li>
+<li>그래서 $\chi=\log 1-\log\operatorname{covol}=-\log\operatorname{covol}$이에요.</li>
+</ul>
+<p>계수가 큰 경우의 정의 $\widehat{\deg}\,\overline E:=\widehat{\deg}\,\det\overline E$도 곡선의 $\deg V:=\deg\det V$와 같은 방식이에요.</p>
 <p class="foot">절과 식 번호는 Bost의 arXiv:1512.08946v2 기준이에요. 수식은 KaTeX로 조판했어요.</p>
 </div></section>
 
