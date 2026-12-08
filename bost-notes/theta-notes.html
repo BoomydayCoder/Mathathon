@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>θ-불변량 스터디 노트</title>
+<meta name="claude:search" content="Korean study notes on the theta invariants of Euclidean lattices from Bost's monograph, with formulas typeset by KaTeX. Explains what h0_theta and h1_theta mean, their exact relation to the Arakelov degree through the Poisson–Riemann–Roch formula, and gives a full proof. An interactive slider shows the lattice points of a rank-one lattice and plots its theta invariants. Lecture notes, math handout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: calm, precise seminar handout; few hues, lots of air
+   IDEA: a printed lecture handout with one live figure clipped to it
+   PICTURE: the rank-one lattice O(t) and its dual as weighted dots, plus h0, h1, deg curves driven by a slider
+   COLOUR and TYPE: white ground, deep teal title band, teal for h0, magenta for h1; Noto Serif KR titles, Noto Sans KR body, KaTeX math
+   LAYOUT: teal band with the key identity, figure first, then numbered sections with boxed key formulas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1114);--ink:light-dark(#16181d,#e6e8eb);--mute:light-dark(#5b6270,#9aa3ae);--line:light-dark(#dfe3e8,#2a3038);--band:light-dark(#0d4a57,#0a2f37);--h0:light-dark(#0b7a96,#4cc3e0);--h1:light-dark(#b3245c,#f2709f);--box:light-dark(#f2f7f8,#141b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:880px;margin:0 auto}
+header.band{background:var(--band);color:#fff;padding-bottom:clamp(20px,3vw,36px)}
+h1{font:700 clamp(28px,4.4vw,44px)/1.1 "Noto Serif KR",serif;margin:0 0 12px;text-wrap:balance}
+header p{margin:0;color:#cfe6ea;max-width:64ch}
+header .katex-display{margin:18px 0 0;font-size:1.15em}
+h2{font:700 clamp(22px,3vw,28px)/1.3 "Noto Serif KR",serif;margin:0 0 14px;text-wrap:balance}
+h3{font:600 18px/1.45 "Noto Sans KR",sans-serif;margin:30px 0 8px}
+p{margin:10px 0}
+section+section{border-top:1px solid var(--line)}
+nav.scroll{display:flex;gap:22px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}
+.key{background:var(--box);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin:16px 0}
+.key p{margin:4px 0 12px}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ol,ul{padding-inline-start:22px}li{margin:8px 0}
+.ctrl{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
+.ctrl label{white-space:nowrap}
+.ctrl input{flex:1;height:44px;accent-color:var(--h0)}
+.ctrl output{font-variant-numeric:tabular-nums;width:4.2em;text-align:right;font-weight:600}
+.ctrl input:focus-visible{outline:2px solid var(--h0);outline-offset:2px}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.dots{height:150px}.plot{height:340px;margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.num{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.num .lab{color:var(--mute);font-size:14px}
+.num .val{font:600 clamp(17px,2.4vw,22px)/1.3 "Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-top:8px}
+.sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-inline-end:6px}
+.ax{stroke:var(--mute);stroke-width:1}.gr{stroke:var(--line);stroke-width:1}
+.tk{fill:var(--mute);font:12px "Noto Sans KR",sans-serif}.lb{fill:var(--ink);font:600 14px "Noto Sans KR",sans-serif}
+.d0,.p0{fill:var(--h0)}.d1,.p1{fill:var(--h1)}.pd{fill:var(--ink)}
+.c0{fill:none;stroke:var(--h0);stroke-width:2.5}.c1{fill:none;stroke:var(--h1);stroke-width:2.5}
+.cd{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5}.mk{stroke:var(--mute);stroke-dasharray:3 4}
+.foot{color:var(--mute);font-size:14px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.plot{height:280px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band"><div class="wrap">
+<h1>θ-불변량과 Arakelov 차수</h1>
+<p>Bost, <i>Theta Invariants of Euclidean Lattices…</i> 2장 스터디 노트. θ-불변량이 무슨 뜻인지, 그리고 $\widehat{\deg}$와 $h^0_\theta$의 정확한 관계가 무엇인지 정리했어요. 두 양을 잇는 식은 하나예요.</p>
+$$h^0_\theta(\overline E)-h^1_\theta(\overline E)=\widehat{\deg}\,\overline E\qquad(K=\mathbb Q)$$
+</div></header>
+
+<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a></nav>
+
+<section class="band" id="fig"><div class="wrap">
+<h2>그림: 계수 1 격자 $\mathcal O(t)$</h2>
+<p>$\mathcal O(t)=(\mathbb Z,\ \|1\|=e^{-t})$의 격자점이 위 줄, 쌍대 격자점이 아래 줄이에요. 점의 크기는 무게 $e^{-\pi\|v\|^2}$예요. $h^0_\theta$는 위 줄 무게 합의 로그이고, $h^1_\theta$는 아래 줄 무게 합의 로그예요. 값은 Poisson 공식을 쓰지 않고 합을 직접 계산한 거예요.</p>
+<div class="ctrl"><label for="t">$t=\widehat{\deg}\,\mathcal O(t)$</label><input id="t" type="range" min="-3" max="3" step="0.01" value="0.5"><output id="tv" for="t"></output></div>
+<div class="fig dots"><svg id="dots" role="img" aria-label="격자점과 쌍대 격자점의 무게"></svg></div>
+<div class="nums">
+<div class="num"><div class="lab">$\widehat{\deg}\,\mathcal O(t)$</div><div class="val" id="vd"></div></div>
+<div class="num"><div class="lab">$h^0_\theta(\mathcal O(t))$</div><div class="val" id="v0"></div></div>
+<div class="num"><div class="lab">$h^1_\theta(\mathcal O(t))$</div><div class="val" id="v1"></div></div>
+<div class="num"><div class="lab">$h^0_\theta-h^1_\theta$</div><div class="val" id="vx"></div></div>
+</div>
+<div class="legend"><span><span class="sw" style="border-color:var(--h0)"></span>$h^0_\theta(\mathcal O(t))=t^{+}+\eta(t)$</span><span><span class="sw" style="border-color:var(--h1)"></span>$h^1_\theta(\mathcal O(t))=t^{-}+\eta(t)$</span><span><span class="sw" style="border-top-style:dashed;border-color:var(--ink)"></span>$\widehat{\deg}\,\mathcal O(t)=t$</span></div>
+<div class="fig plot"><svg id="plot" role="img" aria-label="t에 대한 h0, h1, deg 그래프"></svg></div>
+</div></section>
+
+<section class="band" id="s1"><div class="wrap">
+<h2>1. θ-불변량은 무슨 뜻인가</h2>
+<p>유클리드 격자 $\overline E=(E,\|\cdot\|)$, 즉 $K=\mathbb Q$인 에르미트 벡터다발에 대해 θ-불변량은 다음 두 수예요.</p>
+<div class="key">$$h^0_\theta(\overline E):=\log\sum_{v\in E}e^{-\pi\|v\|^2},\qquad h^1_\theta(\overline E):=h^0_\theta(\overline E^{\vee})=\log\sum_{w\in E^{\vee}}e^{-\pi\|w\|^2}.$$</div>
+<p>여기서 $E^\vee=\operatorname{Hom}_{\mathbb Z}(E,\mathbb Z)$는 쌍대 격자이고 노름은 쌍대 노름이에요. 일반 수체 $K$에서는 직상으로 $\mathbb Z$에 내려서 $h^i_\theta(\overline E):=h^i_\theta(\pi_*\overline E)$로 정의해요. 그러면 $h^1_\theta(\overline E)=h^0_\theta(\overline E^\vee\otimes\overline\omega_{\mathcal O_K/\mathbb Z})$가 성립해요(Bost (2.2.4)–(2.2.5)).</p>
+
+<h3>이름의 세 부분</h3>
+<table class="stack"><thead><tr><th>부분</th><th>뜻</th></tr></thead><tbody>
+<tr><td>불변량 (invariant)</td><td>$\overline E$의 등거리 동형류에만 의존하는 실수예요. $\operatorname{rk}E$나 $\widehat{\deg}\,\overline E$와 같은 종류의 양이에요.</td></tr>
+<tr><td>θ (아래첨자)</td><td>테타 급수 $\theta_E(t)=\sum_{v\in E}e^{-\pi t\|v\|^2}$로 정의된다는 표시예요. 즉 $h^0_\theta(\overline E)=\log\theta_E(1)$이에요. 날카롭게 센 $h^0_{\mathrm{Ar}}(\overline E)=\log\#\{v\in E:\|v\|\le1\}$와 구별하는 이름이에요.</td></tr>
+<tr><td>위첨자 0, 1</td><td>곡선 위 벡터다발의 $h^0(C,V)=\dim H^0$(전역 단면)와 $h^1(C,V)=\dim H^1$(장애물)에 대응해요. 산술 쪽에는 $H^0_\theta$ 같은 군이 없고 숫자만 정의돼요.</td></tr>
+</tbody></table>
+
+<h3>θ는 어디서 왔나</h3>
+<p>야코비 테타 함수 $\vartheta(t)=\sum_{n\in\mathbb Z}e^{-\pi n^2 t}$는 함수방정식 $\vartheta(1/t)=\sqrt t\,\vartheta(t)$를 만족해요. Riemann은 이것으로 $\zeta(s)$의 함수방정식을 증명했고, Hecke는 이를 수체의 격자로 일반화했어요. 계수 1 격자 $\mathcal O(\lambda)=(\mathbb Z,\ \|1\|=e^{-\lambda})$에서는 다음과 같아요.</p>
+$$h^0_\theta(\mathcal O(\lambda))=\log\vartheta(e^{-2\lambda}),\qquad h^1_\theta(\mathcal O(\lambda))=\log\vartheta(e^{2\lambda}).$$
+<p>이때 함수방정식은 그대로 $h^0_\theta-h^1_\theta=\lambda=\widehat{\deg}\,\mathcal O(\lambda)$가 돼요. 즉 θ-불변량은 고전적인 테타 함수의 로그이고, 그 함수방정식이 Riemann–Roch 역할을 해요.</p>
+
+<h3>직관: 짧은 벡터를 부드럽게 센 것</h3>
+<p>각 격자점 $v$에 무게 $e^{-\pi\|v\|^2}\in(0,1]$를 주고 모두 더한 뒤 로그를 취한 값이에요.</p>
+<ul>
+<li>$v=0$은 항상 무게가 1이라서 $h^0_\theta\ge 0$이에요.</li>
+<li>격자가 촘촘해서 짧은 벡터가 많을수록 값이 커져요.</li>
+<li>유한체 위 곡선에서 $h^0=\log_q\#\Gamma(C,V)$가 "단면 개수의 로그"인 것과 같은 역할이에요.</li>
+<li>통계역학으로 보면 에너지가 $\|v\|^2$이고 역온도가 $\beta=\pi$인 분배함수 $Z=\sum_v e^{-\beta\|v\|^2}$의 로그예요(Bost 3.4절).</li>
+</ul>
+
+<h3>곡선의 $h^0$와 나란히 놓으면</h3>
+<table class="stack"><thead><tr><th>성질</th><th>곡선 위 h⁰(C,V)</th><th>격자 h⁰_θ(E)</th><th>Bost</th></tr></thead><tbody>
+<tr><td>값</td><td>$\mathbb Z_{\ge0}$</td><td>$\mathbb R_{\ge0}$이고, 계수가 양수이면 양수</td><td>Prop. 2.3.1</td></tr>
+<tr><td>단조성</td><td>$V\hookrightarrow W\Rightarrow h^0(V)\le h^0(W)$</td><td>단사이고 노름을 줄이는 사상이면 $h^0_\theta(\overline E)\le h^0_\theta(\overline F)$</td><td>Prop. 2.3.2</td></tr>
+<tr><td>부분가법성</td><td>$h^0(F)\le h^0(E)+h^0(G)$</td><td>$h^0_\theta(\overline F)\le h^0_\theta(\overline E)+h^0_\theta(\overline G)$, 계수에 의존하는 오차항 없음</td><td>2.8절</td></tr>
+<tr><td>쌍대성</td><td>$h^1(V)=h^0(V^\vee\otimes\omega_C)$</td><td>$h^1_\theta(\overline E)=h^0_\theta(\overline E^\vee\otimes\overline\omega)$</td><td>(2.2.5)</td></tr>
+<tr><td>Riemann–Roch</td><td>$h^0-h^1=\deg V+\operatorname{rk}V\,(1-g)$</td><td>$h^0_\theta-h^1_\theta=\widehat{\deg}\,\overline E-\tfrac{\operatorname{rk}E}{2}\log|\Delta_K|$</td><td>(2.2.6)</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="s2"><div class="wrap">
+<h2>2. $\widehat{\deg}$와 $h^0_\theta$의 정확한 관계</h2>
+<p>둘은 같은 양이 아니에요. $\widehat{\deg}$는 단면 하나의 "영점 총량"으로 곡선의 $\deg$에 해당하고, $h^0_\theta$는 "단면이 얼마나 많은가"로 곡선의 $h^0$에 해당해요. 둘 사이의 정확한 관계는 Poisson–Riemann–Roch 공식 하나이고, 아래의 나머지는 모두 그 따름정리예요.</p>
+<div class="key">$$h^0_\theta(\overline E)-h^1_\theta(\overline E)=\widehat{\deg}\,\overline E-\frac{\operatorname{rk}E}{2}\log|\Delta_K|$$
+<p>$K=\mathbb Q$이면 $|\Delta_{\mathbb Q}|=1$이므로 $h^0_\theta(\overline E)=\widehat{\deg}\,\overline E+h^1_\theta(\overline E)$예요. 즉 두 양의 차이는 정확히 $h^1_\theta$예요.</p></div>
+
+<h3>따름 1. 부등식</h3>
+<p>$h^1_\theta>0$이므로, 계수가 양수인 유클리드 격자에서는 항상 다음이 성립해요.</p>
+$$h^0_\theta(\overline E)>\max\bigl(0,\ \widehat{\deg}\,\overline E\bigr).$$
+<p>곡선의 Riemann 부등식 $h^0\ge\deg+1-g$에 해당해요(Bost (2.3.1)–(2.3.2)).</p>
+
+<h3>따름 2. 계수 1에서는 정확한 공식</h3>
+$$h^0_\theta(\mathcal O(t))=t^{+}+\eta(t),\qquad h^1_\theta(\mathcal O(t))=t^{-}+\eta(t),\qquad \widehat{\deg}\,\mathcal O(t)=t.$$
+<p>여기서 $t^{+}=\max(t,0)$, $t^{-}=\max(-t,0)$이고, $\eta$는 다음을 만족하는 짝함수예요.</p>
+$$0\lt\eta(t)\le\eta(0)=\log\sum_{n\in\mathbb Z}e^{-\pi n^2}=0.0829\ldots,\qquad \eta(t)=2e^{-\pi e^{2|t|}}+O\!\left(e^{-2\pi e^{2|t|}}\right).$$
+<ul>
+<li>그래서 $h^0_\theta\approx\max(\widehat{\deg},0)$이에요.</li>
+<li>오차는 많아야 $0.083$이고, $|t|$가 커지면 초지수적으로 작아져요.</li>
+<li>$\mathbb P^1$의 $h^0(\mathcal O(d))=\max(d+1,0)$과 같은 모양이고, "+1" 자리에 $\eta$가 있어요(Bost 2.4절).</li>
+<li>맨 위 그림이 바로 이 공식이에요.</li>
+</ul>
+
+<h3>따름 3. 꼬임에 대한 기울기</h3>
+<p>$K=\mathbb Q$에서 노름을 $e^{-\delta}$배 하는 꼬임 $\overline E\otimes\mathcal O(\delta)$에 대해 다음이 성립해요.</p>
+$$\frac{d}{d\delta}\,\widehat{\deg}\bigl(\overline E\otimes\mathcal O(\delta)\bigr)=\operatorname{rk}E,\qquad 0\le\frac{d}{d\delta}\,h^0_\theta\bigl(\overline E\otimes\mathcal O(\delta)\bigr)\le\operatorname{rk}E .$$
+<ul>
+<li>$\delta\to+\infty$이면 $h^1_\theta\to0$이라서 $h^0_\theta$가 $\widehat{\deg}$에 붙어요.</li>
+<li>$\delta\to-\infty$이면 $h^0_\theta\to0$이에요.</li>
+<li>근거는 Bost 보조정리 3.1.5예요.</li>
+</ul>
+
+<h3>따름 4. 곡선과 다른 점</h3>
+<p>곡선에서는 $\deg L>2g-2$이면 $h^1(L)=0$이 정확히 성립해서 $h^0=\deg+1-g$가 돼요. 산술에서는 $h^1_\theta$가 결코 0이 되지 않고 초지수적으로 작아질 뿐이에요. 그래서 "$h^0_\theta=\widehat{\deg}$"는 근사로만 성립해요.</p>
+</div></section>
+
+<section class="band" id="s3"><div class="wrap">
+<h2>3. 증명: Poisson–Riemann–Roch</h2>
+<p>증명은 세 단계예요.</p>
+<ol>
+<li>차수 공식의 두 줄이 같음</li>
+<li>$\mathbb Q$에서 $\widehat{\deg}=-\log\operatorname{covol}$</li>
+<li>Poisson 합공식</li>
+</ol>
+
+<h3>1단계. 지수의 소인수분해</h3>
+<div class="key">$$\widehat{\deg}\,\overline L=\log|L/\mathcal O_Ks|-\sum_{\sigma:K\hookrightarrow\mathbb C}\log\|s\|_\sigma=\sum_{\mathfrak p}v_{\mathfrak p}(s)\log N\mathfrak p-\sum_{\sigma}\log\|s\|_\sigma$$</div>
+<p><b>설정.</b> $L$은 계수 1 사영 $\mathcal O_K$-가군이고 $s\in L\setminus\{0\}$이에요.</p>
+<ol>
+<li><b>아이디얼로 바꾸기.</b>
+<ul>
+<li>$L$을 분수 아이디얼 $\mathfrak b$와 동일시하면 $s\mathcal O_K\subseteq\mathfrak b$예요.</li>
+<li>$\mathfrak a:=s\,\mathfrak b^{-1}\subseteq\mathcal O_K$로 두면 $s\mathcal O_K=\mathfrak a\mathfrak b$예요.</li>
+<li>$v_{\mathfrak p}(s):=v_{\mathfrak p}(\mathfrak a)$로 정의해요. "$\mathfrak p$에서 단면 $s$의 영점 차수"이고, $L=\mathcal O_K$이면 보통의 값매김이에요.</li>
+</ul></li>
+<li><b>보조정리.</b> 분수 아이디얼 $\mathfrak c$와 소 아이디얼 $\mathfrak p$에 대해 $|\mathfrak c/\mathfrak p\mathfrak c|=N\mathfrak p$예요.
+<ul>
+<li>$\mathfrak c/\mathfrak p\mathfrak c$는 $\mathcal O_K/\mathfrak p$ 위의 벡터공간이에요.</li>
+<li>0이 아니에요. $\mathfrak p\mathfrak c=\mathfrak c$이면 $\mathfrak c^{-1}$을 곱해 $\mathfrak p=\mathcal O_K$가 되어 모순이에요.</li>
+<li>1차원이에요. $\mathfrak p\mathfrak c\subseteq\mathfrak d\subseteq\mathfrak c$이면 $\mathfrak p\subseteq\mathfrak d\mathfrak c^{-1}\subseteq\mathcal O_K$이고, $\mathfrak p$가 극대 아이디얼이라 $\mathfrak d\in\{\mathfrak p\mathfrak c,\mathfrak c\}$뿐이에요. 진부분공간이 없으니 차원이 1이에요.</li>
+<li>따라서 크기는 $|\mathcal O_K/\mathfrak p|=N\mathfrak p$예요.</li>
+</ul></li>
+<li><b>사슬로 세기.</b> $\mathfrak a=\mathfrak p_1\cdots\mathfrak p_r$(중복 허용)로 분해하고, 사슬 $$\mathfrak b\supset\mathfrak p_1\mathfrak b\supset\mathfrak p_1\mathfrak p_2\mathfrak b\supset\cdots\supset\mathfrak a\mathfrak b=s\mathcal O_K$$의 각 단계에 보조정리를 쓰면 다음을 얻어요. $$|L/\mathcal O_Ks|=\prod_{i=1}^{r}N\mathfrak p_i=\prod_{\mathfrak p}N\mathfrak p^{\,v_{\mathfrak p}(s)}.$$</li>
+<li><b>로그 취하기.</b> $\log|L/\mathcal O_Ks|=\sum_{\mathfrak p}v_{\mathfrak p}(s)\log N\mathfrak p$예요. $\blacksquare$</li>
+</ol>
+<p><b>$s$의 선택과 무관함(곱공식).</b> $s'=as$ ($a\in K^\times$)로 바꾸면 $v_{\mathfrak p}(s')=v_{\mathfrak p}(s)+v_{\mathfrak p}(a)$이고 $\|s'\|_\sigma=|\sigma(a)|\,\|s\|_\sigma$예요. 그래서 값의 변화량은 다음과 같아요.</p>
+$$\sum_{\mathfrak p}v_{\mathfrak p}(a)\log N\mathfrak p-\sum_{\sigma}\log|\sigma(a)|=\log|N_{K/\mathbb Q}(a)|-\log|N_{K/\mathbb Q}(a)|=0.$$
+<ul>
+<li>첫째 항: $a\in\mathcal O_K$이면 3번과 $|\mathcal O_K/a\mathcal O_K|=|\det(a\,\cdot)|=|N_{K/\mathbb Q}(a)|$에서 나와요. 일반적인 $a$는 $a=b/c$로 써서 이 경우로 환원해요.</li>
+<li>둘째 항: $N_{K/\mathbb Q}(a)=\prod_\sigma\sigma(a)$에서 나와요.</li>
+</ul>
+
+<h3>2단계. $K=\mathbb Q$이면 $\widehat{\deg}=-\log\operatorname{covol}$</h3>
+<ul>
+<li><b>계수 1:</b> $L=\mathbb Ze$, $\|e\|=c$에서 $s=e$로 잡으면 $|L/\mathbb Ze|=1$이라서 $\widehat{\deg}\,\overline L=-\log c$예요. 1차원 격자 $\mathbb Ze$의 covolume이 바로 $c$예요.</li>
+<li><b>계수 $n$:</b> $\widehat{\deg}\,\overline E:=\widehat{\deg}\,\wedge^n\overline E$예요. $\wedge^nE=\mathbb Z\,(e_1\wedge\cdots\wedge e_n)$이고 $\|e_1\wedge\cdots\wedge e_n\|=\sqrt{\det\langle e_i,e_j\rangle}=\operatorname{covol}(\overline E)$(Gram 행렬식)예요. 따라서 $\widehat{\deg}\,\overline E=-\log\operatorname{covol}(\overline E)$예요.</li>
+</ul>
+
+<h3>3단계. Poisson 합공식</h3>
+<ol>
+<li><b>가우스 함수는 자기 자신의 Fourier 변환이에요.</b>
+<ul>
+<li>$F(\xi):=\int_{\mathbb R}e^{-\pi x^2}e^{-2\pi i x\xi}\,dx$로 두면, 적분 안 미분과 부분적분으로 $F'(\xi)=-2\pi\xi F(\xi)$와 $F(0)=1$을 얻어요.</li>
+<li>따라서 $F(\xi)=e^{-\pi\xi^2}$예요.</li>
+<li>$\mathbb R^n$에서는 좌표별 곱이므로 $f(x)=e^{-\pi|x|^2}$에 대해 $\hat f=f$예요.</li>
+</ul></li>
+<li><b>Poisson 합공식.</b> 빨리 감소하는 $g$에 대해 $$\sum_{m\in\mathbb Z^n}g(m)=\sum_{k\in\mathbb Z^n}\hat g(k).$$
+<ul>
+<li>$G(x):=\sum_m g(x+m)$은 $\mathbb Z^n$-주기를 갖는 매끄러운 함수예요.</li>
+<li>$k$번째 Fourier 계수는 $\int_{[0,1]^n}G(x)e^{-2\pi i\langle k,x\rangle}dx=\int_{\mathbb R^n}g(x)e^{-2\pi i\langle k,x\rangle}dx=\hat g(k)$예요.</li>
+<li>Fourier 급수 $G(x)=\sum_k\hat g(k)e^{2\pi i\langle k,x\rangle}$에 $x=0$을 넣으면 끝이에요.</li>
+</ul></li>
+<li><b>격자에 적용하기.</b>
+<ul>
+<li>$E_{\mathbb R}$에 정규직교 좌표를 잡아 $E=A\mathbb Z^n$ ($A\in GL_n(\mathbb R)$)로 쓰면 $\operatorname{covol}(\overline E)=|\det A|$이고 $E^\vee=A^{-T}\mathbb Z^n$이에요.</li>
+<li>$g(x)=e^{-\pi|Ax|^2}$에 $y=Ax$로 치환하면 $\hat g(k)=|\det A|^{-1}e^{-\pi|A^{-T}k|^2}$예요.</li>
+<li>2번에 넣으면 다음을 얻어요. $$\sum_{v\in E}e^{-\pi\|v\|^2}=\operatorname{covol}(\overline E)^{-1}\sum_{w\in E^\vee}e^{-\pi\|w\|^2}.$$</li>
+</ul></li>
+</ol>
+
+<h3>결론</h3>
+<p>로그를 취하고 2단계를 쓰면 다음과 같아요.</p>
+$$h^0_\theta(\overline E)=-\log\operatorname{covol}(\overline E)+h^0_\theta(\overline E^\vee)\quad\Longrightarrow\quad h^0_\theta(\overline E)-h^0_\theta(\overline E^\vee)=\widehat{\deg}\,\overline E.\ \blacksquare$$
+<p>아래는 $L=\mathbb Ze$, $\|e\|=c$에 대해 합을 직접 계산한 값이에요.</p>
+<div class="scroll"><table><thead><tr><th>c</th><th>deg = −log c</th><th>h⁰_θ(L)</th><th>h⁰_θ(L dual)</th><th>차이</th></tr></thead><tbody>
+<tr><td class="n">2</td><td class="n">−0.693147</td><td class="n">0.000007</td><td class="n">0.693154</td><td class="n">−0.693147</td></tr>
+<tr><td class="n">1</td><td class="n">0</td><td class="n">0.082902</td><td class="n">0.082902</td><td class="n">0</td></tr>
+<tr><td class="n">1/2</td><td class="n">0.693147</td><td class="n">0.693154</td><td class="n">0.000007</td><td class="n">0.693147</td></tr>
+</tbody></table></div>
+
+<h3>일반 수체 $K$ (스케치)</h3>
+<ul>
+<li>$\pi_*\overline L$를 노름 $\|v\|^2=\sum_\sigma\|v\|_\sigma^2$을 준 계수 $[K:\mathbb Q]$의 유클리드 격자로 보고, $h^i_\theta(\overline L):=h^i_\theta(\pi_*\overline L)$로 정의해요.</li>
+<li>쌍대성 $(\pi_*\overline L)^\vee\simeq\pi_*(\overline L^\vee\otimes\overline\omega_{\mathcal O_K/\mathbb Z})$(Bost (1.2.1)) 때문에 $h^1_\theta(\overline L)=h^0_\theta\bigl((\pi_*\overline L)^\vee\bigr)$예요.</li>
+<li>$\mathcal O_K$의 covolume이 $\sqrt{|\Delta_K|}$라서(Neukirch 1장 §5) $\widehat{\deg}\,\pi_*\overline L=\widehat{\deg}\,\overline L-\tfrac12\log|\Delta_K|$예요.</li>
+<li>결론을 $\pi_*\overline L$에 적용하면 $h^0_\theta(\overline L)-h^1_\theta(\overline L)=\widehat{\deg}\,\overline L-\tfrac12\log|\Delta_K|$가 나와요(Bost (2.2.6)).</li>
+</ul>
+<p class="foot">절과 식 번호는 Bost의 arXiv:1512.08946v2 기준이에요. 수식은 KaTeX로 조판했어요.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const tau=x=>{let a=0;for(let n=1;n<=5000;n++){const v=Math.exp(-Math.PI*x*n*n);a+=2*v;if(v<1e-18)break}return Math.log1p(a)};
+const h0=t=>tau(Math.exp(-2*t)),h1=t=>tau(Math.exp(2*t));
+const fmt=v=>v===0?'≈ 0':(Math.abs(v)<1e-3?v.toExponential(2):v.toFixed(4));
+const ds=$('dots'),ps=$('plot'),sl=$('t');
+let t=+sl.value;
+const drawDots=()=>{
+  const W=ds.clientWidth,H=ds.clientHeight,L=W<520?40:60,R=12,X=4;
+  const sx=x=>L+(x+X)/(2*X)*(W-L-R);
+  const row=(y,step,cls,lab)=>{
+    let s=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="ax"/><text x="${L-12}" y="${y+5}" text-anchor="end" class="lb">${lab}</text>`;
+    const N=Math.min(400,Math.floor(X/step));
+    for(let n=-N;n<=N;n++){const x=n*step,w=Math.exp(-Math.PI*x*x);s+=`<circle cx="${sx(x).toFixed(1)}" cy="${y}" r="${(1.6+9*w).toFixed(2)}" class="${cls}" style="opacity:${(0.25+0.75*w).toFixed(2)}"/>`}
+    return s};
+  let s=row(H*0.26,Math.exp(-t),'d0','E')+row(H*0.6,Math.exp(t),'d1','E∨');
+  for(let k=-X;k<=X;k++){s+=`<line x1="${sx(k)}" x2="${sx(k)}" y1="${H-22}" y2="${H-16}" class="ax"/><text x="${sx(k)}" y="${H-3}" text-anchor="middle" class="tk">${k}</text>`}
+  ds.innerHTML=s};
+const drawPlot=()=>{
+  const W=ps.clientWidth,H=ps.clientHeight,L=34,R=14,T=12,B=28,x0=-3,x1=3,y0=-3,y1=3.3;
+  const px=x=>L+(x-x0)/(x1-x0)*(W-L-R),py=y=>T+(y1-y)/(y1-y0)*(H-T-B);
+  let s='';
+  for(let k=-3;k<=3;k++){
+    s+=`<line x1="${px(k)}" x2="${px(k)}" y1="${T}" y2="${H-B}" class="gr"/><text x="${px(k)}" y="${H-8}" text-anchor="middle" class="tk">${k}</text>`;
+    s+=`<line x1="${L}" x2="${W-R}" y1="${py(k)}" y2="${py(k)}" class="gr"/><text x="${L-6}" y="${py(k)+4}" text-anchor="end" class="tk">${k}</text>`}
+  s+=`<line x1="${L}" x2="${W-R}" y1="${py(0)}" y2="${py(0)}" class="ax"/><line x1="${px(0)}" x2="${px(0)}" y1="${T}" y2="${H-B}" class="ax"/>`;
+  const path=f=>{let d='';for(let i=0;i<=240;i++){const x=x0+(x1-x0)*i/240;d+=(i?'L':'M')+px(x).toFixed(1)+' '+py(f(x)).toFixed(1)}return d};
+  s+=`<path d="${path(x=>x)}" class="cd"/><path d="${path(h1)}" class="c1"/><path d="${path(h0)}" class="c0"/>`;
+  s+=`<line x1="${px(t)}" x2="${px(t)}" y1="${T}" y2="${H-B}" class="mk"/><circle cx="${px(t)}" cy="${py(t)}" r="4" class="pd"/><circle cx="${px(t)}" cy="${py(h1(t))}" r="5.5" class="p1"/><circle cx="${px(t)}" cy="${py(h0(t))}" r="5.5" class="p0"/>`;
+  ps.innerHTML=s};
+const upd=()=>{
+  t=+sl.value;const a=h0(t),b=h1(t),d=a-b;
+  $('tv').textContent=t.toFixed(2);$('vd').textContent=t.toFixed(4);
+  $('v0').textContent=fmt(a);$('v1').textContent=fmt(b);
+  $('vx').textContent=(Math.abs(d)<5e-5?0:d).toFixed(4);
+  drawDots();drawPlot()};
+sl.addEventListener('input',upd);
+const roDots=new ResizeObserver(drawDots);roDots.observe(ds);
+const roPlot=new ResizeObserver(drawPlot);roPlot.observe(ps);
+upd();
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+</body>
+</html>
