@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>θ-불변량 스터디 노트</title>
-<meta name="claude:search" content="Korean study notes on the theta invariants of Euclidean lattices from Bost's monograph, with formulas typeset by KaTeX. Explains what h0_theta and h1_theta mean, their exact relation to the Arakelov degree through the Poisson–Riemann–Roch formula, and gives a full proof, then sets out the function-field counterparts (indicator functions, counting sections, Schmidt and Hecke zeta functions) and the motivation of the Arakelov degree from the degree of line bundles on curves. An interactive slider shows the lattice points of a rank-one lattice and plots its theta invariants. Lecture notes, math handout.">
+<meta name="claude:search" content="Korean study notes on the theta invariants of Euclidean lattices from Bost's monograph, with formulas typeset by KaTeX. Explains what h0_theta and h1_theta mean, their exact relation to the Arakelov degree through the Poisson–Riemann–Roch formula, and gives a full proof, then sets out the function-field counterparts (indicator functions, counting sections, Schmidt and Hecke zeta functions) and the motivation of the Arakelov degree from the degree of line bundles on curves, and what cohomology H0 and H1 mean. An interactive slider shows the lattice points of a rank-one lattice and plots its theta invariants. Lecture notes, math handout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -68,7 +68,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 $$h^0_\theta(\overline E)-h^1_\theta(\overline E)=\widehat{\deg}\,\overline E\qquad(K=\mathbb Q)$$
 </div></header>
 
-<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a><a href="#s5">5. 차수의 동기</a></nav>
+<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a><a href="#s5">5. 차수의 동기</a><a href="#s6">6. 코호몰로지</a></nav>
 
 <section class="band" id="fig"><div class="wrap">
 <h2>그림: 계수 1 격자 $\mathcal O(t)$</h2>
@@ -388,6 +388,71 @@ $$\widehat{\deg}\,\overline E=\chi(\overline E)-\operatorname{rk}E\cdot\chi(\ove
 <li>그래서 $\chi=\log 1-\log\operatorname{covol}=-\log\operatorname{covol}$이에요.</li>
 </ul>
 <p>계수가 큰 경우의 정의 $\widehat{\deg}\,\overline E:=\widehat{\deg}\,\det\overline E$도 곡선의 $\deg V:=\deg\det V$와 같은 방식이에요.</p>
+</div></section>
+
+<section class="band" id="s6"><div class="wrap">
+<h2>6. 코호몰로지란 무엇인가</h2>
+<p>한 줄로 말하면, 코호몰로지는 <b>"국소적으로는 풀리는 문제가 전역적으로도 풀리는가?"</b>를 재는 도구예요.</p>
+<ul>
+<li>$H^0$은 전역적인 해, 즉 전역 단면들의 공간이에요.</li>
+<li>$H^1$은 국소적인 해들을 이어 붙일 때 생기는 <b>장애물</b>의 공간이에요.</li>
+</ul>
+
+<h3>예 1. 원 위의 각도 함수</h3>
+<p>원 $S^1$ 위의 1-형식 $\omega=d\theta$를 생각해요. 작은 호 위에서는 $df=\omega$인 함수 $f$(각도)가 항상 있어요. 그런데 원 전체에서는 그런 함수가 없어요. 한 바퀴 돌면 $f$가 $2\pi$만큼 늘어나야 하기 때문이에요.</p>
+<ul>
+<li>$H^0(S^1)$은 $df=0$인 전역 함수들, 즉 상수 $\mathbb R$이에요.</li>
+<li>$H^1(S^1)$은 (1-형식 전체)/(전역 함수의 미분)이고, $\omega\mapsto\oint\omega$로 $\mathbb R$과 동형이에요. 장애물이 정확히 "한 바퀴 적분한 값"이에요.</li>
+</ul>
+
+<h3>예 2. 부분분수와 Mittag-Leffler 문제</h3>
+<p>곡선 위의 유한 개의 점마다 원하는 "주요부"(극점 부분)를 정해 놓고, 정확히 그 극점들을 갖는 전역 유리함수를 찾는 문제예요. 국소적으로는 항상 풀려요. 그 점 근처에서는 주요부 자체가 해니까요.</p>
+<ul>
+<li><b>$\mathbb P^1$:</b> 부분분수 덕분에 항상 풀려요. $\frac{1}{t-a}$와 $\frac{1}{(t-b)^2}$을 원하면 그냥 더하면 돼요. 그래서 $H^1(\mathbb P^1,\mathcal O)=0$이에요.</li>
+<li><b>타원곡선 $E$:</b> 한 점에서만 단순극점을 갖는 함수는 없어요. 유수의 합이 0이어야 하기 때문이에요. 장애물은 "유수의 합"이라는 숫자 하나이고, $H^1(E,\mathcal O)$는 1차원이에요.</li>
+<li><b>종수 $g$인 곡선:</b> $\dim H^1(C,\mathcal O_C)=g$예요. Riemann–Roch의 $1-g$가 바로 $h^0(\mathcal O)-h^1(\mathcal O)=1-g$에서 나와요.</li>
+</ul>
+
+<h3>곡선 위에서의 정의: 두 열린집합으로 덮기</h3>
+<p>곡선 $C$를 두 아핀 열린집합 $U_1,U_2$로 덮고, 벡터다발 $V$의 단면을 $V(U)$로 쓰면 다음 완전열이 있어요.</p>
+$$0\to H^0(C,V)\to V(U_1)\oplus V(U_2)\xrightarrow{\ (a,b)\,\mapsto\, a-b\ }V(U_1\cap U_2)\to H^1(C,V)\to0.$$
+<ul>
+<li>$H^0$은 겹치는 부분에서 일치하는 쌍 $(a,b)$, 즉 전역 단면이에요.</li>
+<li>$H^1=V(U_1\cap U_2)/\bigl(V(U_1)+V(U_2)\bigr)$이에요. 겹친 부분의 단면 중 "$U_1$의 것 − $U_2$의 것"으로 쪼개지지 않는 부분, 즉 장애물이에요.</li>
+<li>예: $\mathbb P^1$에서 $U_1=\operatorname{Spec}k[t]$, $U_2=\operatorname{Spec}k[t^{-1}]$이면 겹친 부분은 $k[t,t^{-1}]$이에요. $k[t]+k[t^{-1}]=k[t,t^{-1}]$이므로 $H^1(\mathbb P^1,\mathcal O)=0$이고, $H^0=k[t]\cap k[t^{-1}]=k$예요.</li>
+</ul>
+<p>아델로 쓰면(Weil, 4절과 같은 기호) $H^0(C,\mathcal O(D))=F\cap L(D)$이고 $H^1(C,\mathcal O(D))=\mathbb A_F/\bigl(F+L(D)\bigr)$예요.</p>
+
+<h3>왜 $H^1$까지 필요한가: 긴 완전열</h3>
+<p>벡터다발의 완전열 $0\to E\to F\to G\to0$에서 $h^0$만으로는 더해지지 않아요. 대신 다음 긴 완전열이 있어요.</p>
+$$0\to H^0(E)\to H^0(F)\to H^0(G)\xrightarrow{\ \delta\ }H^1(E)\to H^1(F)\to H^1(G)\to0.$$
+<p>차원을 세면 다음이 나와요.</p>
+$$h^0(E)-h^0(F)+h^0(G)=\operatorname{rk}\delta=h^1(E)-h^1(F)+h^1(G)\ \ge\ 0.$$
+<ul>
+<li><b>부분가법성:</b> $h^0(F)\le h^0(E)+h^0(G)$이고, 그 결손이 정확히 연결사상 $\delta$의 계수예요.</li>
+<li><b>Euler 지표의 가법성:</b> $\chi=h^0-h^1$은 완전열에서 정확히 더해져요. 그래서 $\chi$는 Riemann–Roch($\chi=\deg+\operatorname{rk}\cdot(1-g)$)로 계산할 수 있는 양이 돼요.</li>
+</ul>
+
+<h3>Bost의 책으로 연결하기</h3>
+<p>산술 쪽에는 실제 군 $H^0_\theta$, $H^1_\theta$가 없고 숫자만 있지만, 각 숫자가 맡는 역할은 그대로예요.</p>
+<table class="stack"><thead><tr><th>곡선</th><th>격자 (Bost)</th></tr></thead><tbody>
+<tr><td>$H^0=F\cap L(D)$: 전역 단면</td><td>짧은 격자 벡터들. 이것을 가우스로 부드럽게 센 것이 $h^0_\theta$</td></tr>
+<tr><td>$H^1=\mathbb A_F/(F+L(D))$: 덮이지 않은 부분</td><td>토러스 $E_{\mathbb R}/E$를 격자점 주위의 공으로 덮을 때 남는 부분. 모든 점이 격자점 가까이 있으면 $h^1_\theta$가 작음</td></tr>
+<tr><td>결손 $=\operatorname{rk}\delta\ge0$</td><td>$h^0_\theta(\overline E)-h^0_\theta(\overline F)+h^0_\theta(\overline G)\ge0$ (Prop. 2.8.1)</td></tr>
+<tr><td>$h^0$의 결손 = $h^1$의 결손</td><td>(2.8.3): $h^1_\theta$의 결손 = $h^0_\theta$의 결손</td></tr>
+<tr><td>완전열이 분해되면 $\delta=0$</td><td>결손이 0 ⇔ 완전열이 분해됨 (Prop. 2.8.1)</td></tr>
+<tr><td>연결사상 $\delta$가 0인가?</td><td>8.4절의 소멸 판정법 (Thm 8.4.1)</td></tr>
+</tbody></table>
+<p>"$h^1_\theta$가 작다 = 덮인다"는 Poisson 공식으로 정확히 말할 수 있어요. 토러스 위의 함수 $x\mapsto\operatorname{covol}(\overline E)\sum_{v\in E}e^{-\pi\|x-v\|^2}$는 평균이 1이고, 1에서 벗어나는 정도가 다음처럼 $h^1_\theta$로 조절돼요.</p>
+$$\Bigl|\operatorname{covol}(\overline E)\sum_{v\in E}e^{-\pi\|x-v\|^2}-1\Bigr|\ \le\ \sum_{w\in E^\vee\setminus\{0\}}e^{-\pi\|w\|^2}=e^{h^1_\theta(\overline E)}-1.$$
+<p>즉 $h^1_\theta\approx0$이면 격자점에 놓인 가우스 혹들이 공간을 고르게 덮어요. 이게 "$H^1=0$"의 산술판이에요(Bost–Charles 서론 0.2.5.3절의 covering radius 원리와 같은 이야기예요).</p>
+<p>곡선에서는 "분해 ⇒ $\delta=0$"만 성립하지만, 격자에서는 결손이 0인 것과 분해되는 것이 동치예요. 산술 쪽이 더 엄격한 셈이에요.</p>
+
+<h3>더 공부하려면</h3>
+<ul>
+<li>Forster, <i>Lectures on Riemann Surfaces</i>: Mittag-Leffler 문제, 두 열린집합으로 정의한 $H^1$, Riemann–Roch, Serre 쌍대성이 아주 구체적으로 나와요. 복소해석만 알면 읽을 수 있어요.</li>
+<li>Stichtenoth 1장: 같은 내용을 아델(repartition)로 순수 대수적으로 다뤄요.</li>
+</ul>
 <p class="foot">절과 식 번호는 Bost의 arXiv:1512.08946v2 기준이에요. 수식은 KaTeX로 조판했어요.</p>
 </div></section>
 
