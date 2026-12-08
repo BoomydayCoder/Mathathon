@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>θ-불변량 스터디 노트</title>
-<meta name="claude:search" content="Korean study notes on theta invariants of Euclidean lattices from Bost's monograph, typeset with KaTeX. Covers the meaning of h0 and h1 theta, their exact relation to the Arakelov degree via Poisson-Riemann-Roch with proof, function-field analogues, cohomology, why infinite-dimensional lattices are needed, and the Poisson formula. Two sliders show a rank-one lattice's theta invariants and Gaussian bumps summed over a lattice. Lecture notes, math handout.">
+<meta name="claude:search" content="Korean study notes on theta invariants of Euclidean lattices from Bost's monograph, typeset with KaTeX. Covers the meaning of h0 and h1 theta, their exact relation to the Arakelov degree via Poisson-Riemann-Roch with proof, function-field analogues, cohomology, why infinite-dimensional lattices are needed, the Poisson formula, and the monotonicity proof. Two sliders show a rank-one lattice's theta invariants and Gaussian bumps summed over a lattice. Lecture notes, math handout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -70,7 +70,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 $$h^0_\theta(\overline E)-h^1_\theta(\overline E)=\widehat{\deg}\,\overline E\qquad(K=\mathbb Q)$$
 </div></header>
 
-<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a><a href="#s5">5. 차수의 동기</a><a href="#s6">6. 코호몰로지</a><a href="#s7">7. 왜 무한차원인가</a><a href="#s8">8. 2.1절과 Fourier</a></nav>
+<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a><a href="#s5">5. 차수의 동기</a><a href="#s6">6. 코호몰로지</a><a href="#s7">7. 왜 무한차원인가</a><a href="#s8">8. 2.1절과 Fourier</a><a href="#s9">9. 단조성 증명</a></nav>
 
 <section class="band" id="fig"><div class="wrap">
 <h2>그림: 계수 1 격자 $\mathcal O(t)$</h2>
@@ -575,6 +575,83 @@ $$h^0_\theta\bigl(\widehat H(R)\otimes\mathcal O(\delta)\bigr)=\sum_{n\ge0}\tau\
 </div>
 <div class="legend"><span><span class="sw" style="border-color:var(--h0)"></span>합 $P(x)$</span><span><span class="sw" style="border-color:var(--h0);opacity:.45;border-top-width:1px"></span>각 혹</span><span><span class="sw" style="border-top-style:dashed;border-color:var(--ink)"></span>평균 $1/c$</span><span><span class="sw" style="border-color:var(--mute)"></span>상한·하한 (2.1.7)–(2.1.8)</span><span><span class="sw" style="border-color:var(--h1)"></span>격자점</span></div>
 <div class="fig plot"><svg id="pz" role="img" aria-label="격자점 위 가우스 혹들의 합"></svg></div>
+</div></section>
+
+<section class="band" id="s9"><div class="wrap">
+<h2>9. 명제 2.3.2: 단조성 (2.3.3), (2.3.4)의 증명 자세히</h2>
+<p><b>설정.</b> $\varphi\in\operatorname{Hom}^{\le1}_{\mathcal O_K}(\overline E,\overline F)$, 즉 모든 매장 $\sigma$에서 $\|\varphi_\sigma(x)\|_{\overline F,\sigma}\le\|x\|_{\overline E,\sigma}$인 사상이에요. "노름을 늘리지 않는 사상"이라는 뜻이에요(1.4.1절).</p>
+<div class="key">
+<p>(2.3.3) $\varphi_K$가 단사이면 $\ h^0_\theta(\overline E)\le h^0_\theta(\overline F)$.</p>
+<p>(2.3.4) $\varphi_K$가 전사이면 $\ h^1_\theta(\overline F)\le h^1_\theta(\overline E)$.</p>
+<p>각각 등호는 $\varphi$가 등거리 동형일 때만 성립해요.</p>
+</div>
+<p>먼저 $K=\mathbb Q$로 설명하고, 일반 $K$는 끝에서 한 줄로 처리할게요. $K=\mathbb Q$이면 $\pi_*$는 아무것도 하지 않아요.</p>
+
+<h3>(2.3.3)의 증명: 부등식 두 개를 잇기</h3>
+$$\sum_{v\in E}e^{-\pi\|v\|_E^2}\ \overset{(2.3.5)}{\le}\ \sum_{v\in E}e^{-\pi\|\varphi(v)\|_F^2}\ \overset{(2.3.6)}{\le}\ \sum_{w\in F}e^{-\pi\|w\|_F^2}.$$
+<p><b>(2.3.5) 항별 비교.</b></p>
+<ul>
+<li>$\varphi$가 노름을 늘리지 않으므로 $\|\varphi(v)\|_F\le\|v\|_E$예요.</li>
+<li>양변을 제곱하고 $-\pi$를 곱하면 부등호가 뒤집혀 $-\pi\|\varphi(v)\|^2\ge-\pi\|v\|^2$이에요.</li>
+<li>$\exp$는 증가함수라서 $e^{-\pi\|v\|^2}\le e^{-\pi\|\varphi(v)\|^2}$예요.</li>
+<li>모든 항에서 성립하니 더해도 성립해요. 직관적으로는 "벡터가 짧아지면 무게가 커진다"예요.</li>
+<li>이 단계에는 단사성이 필요 없어요.</li>
+</ul>
+<p><b>(2.3.6) 부분합 ≤ 전체합.</b></p>
+<ul>
+<li>$\varphi$가 단사이므로 $v\mapsto\varphi(v)$는 $E$에서 $\varphi(E)\subseteq F$로의 전단사예요. 그래서 가운데 합은 $\sum_{w\in\varphi(E)}e^{-\pi\|w\|^2}$와 같아요.</li>
+<li>이건 오른쪽 합에서 일부 항만 고른 거예요. 모든 항이 양수라서 부분합은 전체합보다 작거나 같아요.</li>
+<li><b>단사성이 필요한 이유:</b> 단사가 아니면 같은 $w$가 여러 번 세져요. 극단적으로 $\varphi=0$이면 가운데 합이 $\sum_{v\in E}1=\infty$가 돼요.</li>
+<li>$\varphi_K$가 단사인 것과 $\varphi$가 단사인 것은 같아요. $E$는 꼬임이 없어서 $E\subset E_K$이기 때문이에요.</li>
+</ul>
+<p><b>로그 취하기.</b> $\log$는 증가함수라서 양 끝에 로그를 취하면 (2.3.3)이 나와요.</p>
+
+<h3>등호 조건</h3>
+<p>양수 항들의 (유한한) 합에서 항별로 ≤이고 합이 같으면, 모든 항이 같아야 해요.</p>
+<ul>
+<li>(2.3.5)가 등호인 것은 모든 $v\in E$에서 $\|\varphi(v)\|=\|v\|$인 것과 같아요. 이 등식은 스칼라배로 $E_{\mathbb Q}$에, 연속성으로 $E_{\mathbb R}$ 전체에 퍼져요. 노름을 보존하는 선형사상은 극화항등식으로 내적도 보존하니까, $\varphi_{\mathbb R}$가 등거리예요.</li>
+<li>(2.3.6)이 등호인 것은 빠진 항이 없는 것, 즉 $\varphi(E)=F$인 것과 같아요.</li>
+<li>둘 다 성립하는 것이 곧 $\varphi$가 등거리 동형인 거예요.</li>
+</ul>
+
+<h3>(2.3.4)의 증명: 쌍대로 넘겨서 (2.3.3)을 쓰기</h3>
+<p>$h^1_\theta(\overline E)=h^0_\theta(\overline E^\vee)$이므로, 전사 $\varphi$를 쌍대 쪽의 단사로 바꾸면 돼요. 전치 사상을 봐요.</p>
+$${}^t\varphi:\ \overline F^\vee\longrightarrow\overline E^\vee,\qquad \xi\longmapsto\xi\circ\varphi.$$
+<p>확인할 것은 세 가지예요.</p>
+<ol>
+<li><b>격자를 격자로 보내요.</b> $\xi\in F^\vee=\operatorname{Hom}(F,\mathbb Z)$이면 $\xi\circ\varphi$도 $E$ 위에서 정수값이라서 $E^\vee$의 원소예요.</li>
+<li><b>노름을 늘리지 않아요.</b> 쌍대 노름은 작용소 노름 $\|\xi\|=\sup_{x\ne0}|\xi(x)|/\|x\|$이에요. 그래서 $$\|\xi\circ\varphi\|_{E^\vee}=\sup_{x\ne0}\frac{|\xi(\varphi(x))|}{\|x\|_E}\le\sup_{x\ne0}\frac{\|\xi\|_{F^\vee}\,\|\varphi(x)\|_F}{\|x\|_E}\le\|\xi\|_{F^\vee}.$$ 첫 번째 부등식은 작용소 노름의 정의 $|\xi(y)|\le\|\xi\|\,\|y\|$이고, 두 번째는 $\|\varphi(x)\|\le\|x\|$예요.</li>
+<li><b>단사예요.</b> $\varphi_K$가 전사이면 $\varphi_{\mathbb R}$도 전사예요. $\xi\circ\varphi=0$이면 $\xi$는 $\varphi_{\mathbb R}(E_{\mathbb R})=F_{\mathbb R}$ 전체에서 0이라서 $\xi=0$이에요.</li>
+</ol>
+<p>따라서 ${}^t\varphi$에 (2.3.3)을 적용하면 다음이 나와요.</p>
+$$h^1_\theta(\overline F)=h^0_\theta(\overline F^\vee)\ \le\ h^0_\theta(\overline E^\vee)=h^1_\theta(\overline E).\qquad(2.3.7)$$
+<p>등호는 ${}^t\varphi$가 등거리 동형일 때, 즉 $\varphi$가 등거리 동형일 때만 성립해요.</p>
+
+<h3>예: $\varphi:\mathbb Z\to\mathbb Z$, $1\mapsto2$</h3>
+<p>$\overline E=(\mathbb Z,\ \|1\|=1)$, $\overline F=(\mathbb Z,\ \|1\|=\tfrac12)$, $\varphi(n)=2n$으로 두면 다음과 같아요.</p>
+<ul>
+<li>$\|\varphi(n)\|_F=|2n|\cdot\tfrac12=|n|=\|n\|_E$라서 $\varphi$는 등거리예요.</li>
+<li>하지만 상은 $2\mathbb Z\ne F$예요.</li>
+<li>$\varphi_{\mathbb Q}$는 단사이자 전사라서 (2.3.3)과 (2.3.4)가 모두 적용돼요.</li>
+</ul>
+<table><thead><tr><th>양</th><th>값</th><th>의미</th></tr></thead><tbody>
+<tr><td>$\sum_{v\in E}e^{-\pi\|v\|^2}$</td><td class="n">1.086435</td><td></td></tr>
+<tr><td>가운데 합 $=\sum_{w\in2\mathbb Z}e^{-\pi\|w\|_F^2}$</td><td class="n">1.086435</td><td>(2.3.5)는 등호예요(등거리이니까요)</td></tr>
+<tr><td>$\sum_{w\in F}e^{-\pi\|w\|_F^2}$</td><td class="n">2.000014</td><td>짝수 항 1.086435 + 홀수 항(빠진 항) 0.913579이라서 (2.3.6)은 엄격해요</td></tr>
+<tr><td>$h^0_\theta(\overline E)\le h^0_\theta(\overline F)$</td><td class="n">0.0829 ≤ 0.6932</td><td>(2.3.3)</td></tr>
+<tr><td>$h^1_\theta(\overline F)\le h^1_\theta(\overline E)$</td><td class="n">0.000007 ≤ 0.0829</td><td>(2.3.4)</td></tr>
+</tbody></table>
+<p>쌍대 쪽은 $\overline F^\vee=(\mathbb Z,\ \|1^\vee\|=2)$, $\overline E^\vee=(\mathbb Z,\ \|1^\vee\|=1)$이에요. ${}^t\varphi(1^\vee_F)=2\cdot1^\vee_E$이고 $\|2\cdot1^\vee_E\|=2=\|1^\vee_F\|$라서, 이것도 등거리 단사이고 상이 $2\mathbb Z$예요.</p>
+
+<h3>곡선에서의 대응</h3>
+<ul>
+<li><b>(2.3.3):</b> $V\hookrightarrow W$이면 $H^0(V)\subseteq H^0(W)$라서 $h^0(V)\le h^0(W)$예요. "부분합 ≤ 전체합"이 "부분공간의 차원 ≤ 전체 공간의 차원"에 해당해요.</li>
+<li><b>(2.3.4):</b> $V\twoheadrightarrow W$이면, 곡선에서는 $H^2=0$이라서 $H^1(V)\twoheadrightarrow H^1(W)$이고 $h^1(W)\le h^1(V)$예요. 산술에서는 이걸 직접 하지 않고, Serre 쌍대성의 대응물인 전치로 (2.3.3)에 돌려요.</li>
+<li><b>산술에만 있는 단계는 (2.3.5)예요.</b> 곡선 위의 다발 사상은 모든 점에서 자동으로 격자를 격자로 보내요. 즉 모든 소수에서 저절로 "노름 ≤ 1"이에요. 산술에서는 $\mathcal O_K$-선형성이 유한소수에서만 이걸 보장하고, 무한소수에서의 조건은 $\operatorname{Hom}^{\le1}$로 따로 요구해야 해요. 그 조건을 쓰는 곳이 (2.3.5)예요.</li>
+</ul>
+
+<h3>일반 수체 $K$</h3>
+<p>$\overline E$ 대신 $\pi_*\overline E$(노름 $\|v\|^2=\sum_\sigma\|v\|_\sigma^2$)를 쓰면 똑같아요. 각 $\sigma$에서 $\|\varphi_\sigma(x)\|\le\|x\|$이면 더해서 $\|\pi_*\varphi(v)\|\le\|v\|$이므로 $\pi_*\varphi\in\operatorname{Hom}^{\le1}_{\mathbb Z}$이고, 위 증명이 그대로 적용돼요. (2.3.4)에는 $h^1_\theta(\overline E)=h^0_\theta\bigl((\pi_*\overline E)^\vee\bigr)$를 써요.</p>
 <p class="foot">절과 식 번호는 Bost의 arXiv:1512.08946v2 기준이에요. 수식은 KaTeX로 조판했어요.</p>
 </div></section>
 
