@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>θ-불변량 스터디 노트</title>
-<meta name="claude:search" content="Korean study notes on theta invariants of Euclidean lattices from Bost's monograph, typeset with KaTeX. Covers the meaning of h0 and h1 theta, their exact relation to the Arakelov degree via Poisson-Riemann-Roch with proof, function-field analogues, cohomology, why infinite-dimensional lattices are needed, the Poisson formula, and the monotonicity proof. Two sliders show a rank-one lattice's theta invariants and Gaussian bumps summed over a lattice. Lecture notes, math handout.">
+<meta name="claude:search" content="Korean study notes on theta invariants of Euclidean lattices from Bost's monograph, typeset with KaTeX. Covers the meaning of h0 and h1 theta, their exact relation to the Arakelov degree via Poisson-Riemann-Roch with proof, function-field analogues, cohomology, why infinite-dimensional lattices are needed, the Poisson formula, the monotonicity proof, and a summary of the geometry-of-numbers chapter. Two sliders show a rank-one lattice's theta invariants and Gaussian bumps summed over a lattice. Lecture notes, math handout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -70,7 +70,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 $$h^0_\theta(\overline E)-h^1_\theta(\overline E)=\widehat{\deg}\,\overline E\qquad(K=\mathbb Q)$$
 </div></header>
 
-<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a><a href="#s5">5. 차수의 동기</a><a href="#s6">6. 코호몰로지</a><a href="#s7">7. 왜 무한차원인가</a><a href="#s8">8. 2.1절과 Fourier</a><a href="#s9">9. 단조성 증명</a></nav>
+<nav class="scroll"><a href="#fig">그림</a><a href="#s1">1. θ-불변량의 뜻</a><a href="#s2">2. 정확한 관계</a><a href="#s3">3. 증명</a><a href="#s4">4. 함수체 대응물</a><a href="#s5">5. 차수의 동기</a><a href="#s6">6. 코호몰로지</a><a href="#s7">7. 왜 무한차원인가</a><a href="#s8">8. 2.1절과 Fourier</a><a href="#s9">9. 단조성 증명</a><a href="#s10">10. 3장 요약</a></nav>
 
 <section class="band" id="fig"><div class="wrap">
 <h2>그림: 계수 1 격자 $\mathcal O(t)$</h2>
@@ -652,6 +652,51 @@ $$h^1_\theta(\overline F)=h^0_\theta(\overline F^\vee)\ \le\ h^0_\theta(\overlin
 
 <h3>일반 수체 $K$</h3>
 <p>$\overline E$ 대신 $\pi_*\overline E$(노름 $\|v\|^2=\sum_\sigma\|v\|_\sigma^2$)를 쓰면 똑같아요. 각 $\sigma$에서 $\|\varphi_\sigma(x)\|\le\|x\|$이면 더해서 $\|\pi_*\varphi(v)\|\le\|v\|$이므로 $\pi_*\varphi\in\operatorname{Hom}^{\le1}_{\mathbb Z}$이고, 위 증명이 그대로 적용돼요. (2.3.4)에는 $h^1_\theta(\overline E)=h^0_\theta\bigl((\pi_*\overline E)^\vee\bigr)$를 써요.</p>
+</div></section>
+
+<section class="band" id="s10"><div class="wrap">
+<h2>10. 3장 요약: 기하학적 수론과 θ-불변량</h2>
+<p>3장은 $K=\mathbb Q$, 즉 유클리드 격자만 다뤄요. 목표는 $h^0_\theta$를 고전 기하학적 수론의 불변량(첫 번째 최소값, covering radius, 짧은 벡터의 개수)과 비교해서 그 의미를 밝히는 거예요. 저자가 직접 밝히듯 <b>3장의 결과는 뒤의 장에서 쓰이지 않아요.</b></p>
+<p>도구는 세 가지예요.</p>
+<ul>
+<li>Banaszczyk의 방법(3.2절)</li>
+<li>대편차 이론(부록 A, 3.4절)</li>
+<li>Siegel 평균값 정리(3.5절)</li>
+</ul>
+<p>아래에서 $n=\operatorname{rk}E$예요.</p>
+<table class="stack"><thead><tr><th>절</th><th>핵심 결과</th><th>의미</th></tr></thead><tbody>
+<tr><td>3.1</td><td>Thm 3.1.1: $h^0_\theta(\overline E)-\tfrac n2\log n+\log(1-\tfrac1{2\pi})\le h^0_{\mathrm{Ar}}(\overline E)\le h^0_\theta(\overline E)+\pi$</td><td>부드럽게 센 값과 날카롭게 센 값은 계수에만 의존하는 오차를 빼면 같아요. 오른쪽 부등식은 (2.1.7) 한 줄로 증명돼요. 따름정리로 Minkowski 첫 정리의 강화판이 나와요.</td></tr>
+<tr><td>3.2</td><td>Prop. 3.2.2(Banaszczyk의 핵심 추정): $x$를 중심으로 반지름 $r=\sqrt{n/2\pi}\,\tilde r$ 밖에 있는 가우스 무게는 전체의 $[\tilde r e^{-(\tilde r^2-1)/2}]^n$배 이하예요. 따름정리: $\lambda_1$로 본 $h^0_\theta$의 상계(Cor. 3.2.3), Banaszczyk 전이정리 $\tfrac12\le\rho(\overline E)\,\lambda_1(\overline E^\vee)\le\tfrac n2$(Prop. 3.2.4)</td><td>가우스 무게는 반지름 $\sqrt{n/2\pi}$인 공 안에 거의 다 모여 있어요. 전이정리는 격자의 covering radius와 쌍대 격자의 최소값을 최적 상수로 이어 줘요.</td></tr>
+<tr><td>3.3</td><td>교대 부등식 (3.3.1)–(3.3.6): 긴 완전열의 차원이 만족할 부등식을 $h^0_\theta$, $h^1_\theta$가 그대로 만족해요. 반면 $h^0_{\mathrm{Ar}}$은 부분가법적이지 않아요(Prop. 3.3.1, 육각 격자 $A_2$ 근처의 반례).</td><td>$h^0_\theta$가 $h^0_{\mathrm{Ar}}$보다 "코호몰로지다운" 양이라는 증거예요(6절).</td></tr>
+<tr><td>3.4</td><td>$\tilde h^0_{\mathrm{Ar}}(\overline E,t)=\lim_n\frac1n h^0_{\mathrm{Ar}}(\overline E^{\oplus n},nt)$가 존재해요. Thm 3.4.5: $\tilde h^0_{\mathrm{Ar}}(\overline E,x)=\inf_{\beta>0}\bigl(\pi\beta x+\log\theta_E(\beta)\bigr)$(Legendre 변환). 직합 공식(Prop. 3.4.6, "열역학 제2법칙")과 최대 엔트로피(Prop. 3.4.7, Connes의 제안)도 있어요.</td><td>날카롭게 센 것의 점근판과 $\log\theta$는 정확히 Legendre 쌍대예요. 격자를 통계역학 계로 보면 $\log\theta$가 자유에너지, $\tilde h^0_{\mathrm{Ar}}$가 엔트로피예요.</td></tr>
+<tr><td>3.5</td><td>Siegel 평균값 정리로 무작위 격자의 평균을 계산해요: $\int e^{h^0_\theta}=1+e^\delta$(Prop. 3.5.6). 그래서 $h^0_\theta(\overline E)\lt\log(1+e^\delta)$인 격자가 존재해요(Cor. 3.5.7). Minkowski–Hlawka형 $\lambda_1$ 하한(Cor. 3.5.5)도 나와요.</td><td>무작위 격자는 아주 "좋은" 격자예요. 또 3.1절의 오차 차수 $\tfrac n2\log n$이 개선할 수 없는 최적값이라는 것도 보여요.</td></tr>
+</tbody></table>
+
+<h3>핵심 메시지 세 가지</h3>
+<ol>
+<li>$h^0_\theta$와 고전 불변량은 계수에만 의존하는 오차를 빼면 같고, 그 오차의 차수($\tfrac n2\log n$)는 최적이에요. 그래서 유한 계수에서는 어느 쪽을 써도 되지만, 무한 계수로 가면 $h^0_\theta$만 살아남아요(7절).</li>
+<li>$h^0_\theta$는 부분가법성과 교대 부등식처럼 코호몰로지의 성질을 갖지만, $h^0_{\mathrm{Ar}}$은 그렇지 않아요.</li>
+<li>격자는 통계역학 계로 볼 수 있어요. $\theta_E(\beta)$가 분배함수이고 Banaszczyk 측도가 Gibbs 분포예요. 이 관점이 7장(Banaszczyk 측도의 극한)으로 이어져요.</li>
+</ol>
+
+<h3>연구와의 관련성</h3>
+<p>연구 주제에 따라 연결점이 달라요. 이 저장소의 ζ(3) 무리수성 작업(Apéry, Beukers, Zudilin)을 기준으로 보면 이래요.</p>
+<ul>
+<li><b>무리수성 증명은 Arakelov 언어로 "음의 차수 직선다발에는 0이 아닌 짧은 단면이 없다"예요.</b>
+<ul>
+<li>$\zeta(3)=p/q$라고 가정하면 $qD_n^3J_n$은 0이 아닌 정수인데, $|qD_n^3J_n|\to0$이 돼서 모순이에요.</li>
+<li>"0이 아닌 정수의 절댓값은 1 이상"이라는 사실은 5절의 곱공식이에요. 계수 1 격자 $\mathcal O(\lambda)$에서 $\lambda\lt0$이면 길이가 1보다 작은 0 아닌 벡터가 없다는 것과 같은 말이에요.</li>
+<li>Bost의 slope method는 초월수 증명 전체를 이 틀로 다시 쓴 거예요.</li>
+</ul></li>
+<li><b>여러 수를 동시에 다루면 기하학적 수론이 본격적으로 필요해요.</b>
+<ul>
+<li>Ball–Rivoal 정리(무한히 많은 $\zeta(2k+1)$가 무리수)가 쓰는 Nesterenko 선형 독립 판정법</li>
+<li>보조 다항식을 만드는 Siegel 보조정리</li>
+<li>연립 근사와 선형형식을 잇는 Khintchine 전이원리</li>
+<li>이들은 모두 Minkowski 정리와 쌍대 격자를 써요. 3.1절(강화된 Minkowski)과 3.2절(전이정리)이 그 현대판이에요.</li>
+</ul></li>
+<li><b>격자 자체를 연구한다면(격자 암호, 격자 감소 등)</b> 3.2절이 바로 그 분야의 도구예요. 격자 암호의 smoothing parameter는 정확히 $h^1_\theta$의 등위집합이에요. $$\eta_\varepsilon(\overline E)=\min\bigl\{s>0:\ h^1_\theta\bigl(\overline E\otimes\mathcal O(\log s)\bigr)\le\log(1+\varepsilon)\bigr\}.$$ 8절 그림의 "평탄도"가 이 양이에요. Bost–Charles 책은 Regev, Dadush, Stephens-Davidowitz의 최근 결과를 θ-불변량으로 다시 쓰기도 해요(서론 0.2.5.2절).</li>
+</ul>
 <p class="foot">절과 식 번호는 Bost의 arXiv:1512.08946v2 기준이에요. 수식은 KaTeX로 조판했어요.</p>
 </div></section>
 
